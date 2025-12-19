@@ -8,3 +8,15 @@
 - **ARIA When Needed**: Use ARIA attributes to enhance complex components when semantic HTML isn't sufficient
 - **Logical Heading Structure**: Use heading levels (h1-h6) in proper order to create a clear document outline
 - **Focus Management**: Manage focus appropriately in dynamic content, modals, and single-page applications
+
+### Must-do a11y rules (WCAG-aligned)
+
+- **Prefer native elements**: Use `<button>`, `<a>`, `<label>`, `<input>` correctly instead of clickable `<div>`/`<span>`.
+- **Visible focus always**: Never remove focus outlines without providing an accessible replacement.
+- **Accessible names**: Every control must have an accessible name via label text, `aria-label`, or `aria-labelledby`.
+- **Dialogs/modals**: When opening a modal, focus must move into it; focus must be trapped while open; closing must restore focus to the trigger.
+- **Dialog labeling**: Dialogs must have a title and description wired (`aria-labelledby`/`aria-describedby`). Prefer Radix Dialog Title/Description.
+- **Keyboard shortcuts**: ESC closes modals/popovers where appropriate; tab/shift+tab order is logical.
+- **Form errors**: Error messages must be associated with inputs (e.g. `aria-describedby`) and announced to screen readers.
+- **Don’t rely on color**: Status/meaning must not be conveyed by color alone (icons/text/labels).
+- **Reduced motion**: Respect `prefers-reduced-motion` for animations/transitions where we introduce motion.

@@ -9,3 +9,5 @@
 - **Testing Requirements**: Define what level of testing is required before merging (unit tests, integration tests, etc.)
 - **Feature Flags**: Use feature flags for incomplete features rather than long-lived feature branches
 - **Changelog Maintenance**: Keep a changelog or release notes to track significant changes and improvements
+- **File and Folder Naming**: Use language-appropriate naming conventions (e.g., Angular `user-profile.ts`, general folders `kebab-case`) and keep names aligned with the domain language.
+- **Module Boundaries**: Group code by feature or domain where possible and avoid cross-feature imports that break clear boundaries. When a module becomes a “grab bag” of unrelated utilities, split it into more focused modules.
