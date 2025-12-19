@@ -1,0 +1,28 @@
+# Product Roadmap
+
+1. [ ] **App-Grundstruktur mit 3 Tabs** — Angular-App mit Tab-Navigation (Einstellungen, Wecker, Log) und grundlegendem Layout mit Tailwind CSS `S`
+
+2. [ ] **Einstellungen-Tab** — Formular zur Konfiguration von Arbeits- und Pausendauer mit Validierung; Einstellungen werden gesperrt sobald Timer aktiv ist `S`
+
+3. [ ] **Aufgabenverwaltung** — Aufgaben erstellen, bearbeiten und löschen; Liste der wartenden Aufgaben anzeigen; Bearbeitung/Löschung nur wenn Timer nicht aktiv `M`
+
+4. [ ] **Timer-Steuerung** — Wecker starten und stoppen; visueller Countdown; automatischer Wechsel zwischen Arbeits- und Pausenphasen `M`
+
+5. [ ] **Aufgaben abschließen** — Aufgaben als erledigt markieren; erledigte Aufgaben visuell unterscheiden `XS`
+
+6. [ ] **Überfällige Wecker** — Überfällige Aufgaben visuell markieren; Browser-Alert bei Überfälligkeit anzeigen `S`
+
+7. [ ] **Event-Log Tab** — Alle Ereignisse (Start, Stop, Aufgabe erledigt, etc.) chronologisch im Log-Tab anzeigen `S`
+
+8. [ ] **Beispieldaten & Reset** — Button zum Einfügen von Beispieldaten; Button zum vollständigen Zurücksetzen aller Daten `XS`
+
+9. [ ] **LocalStorage Persistenz** — Einstellungen, Aufgaben und Log im LocalStorage speichern und beim App-Start wiederherstellen `S`
+
+10. [ ] **Desktop Notifications** — Browser Notification API integrieren; Benachrichtigungen bei minimiertem Fenster anzeigen `S`
+
+11. [ ] **Aufgaben sortieren** — Aufgaben per Up/Down-Buttons oder Drag & Drop neu anordnen `M`
+
+> Notes
+> - Order items by technical dependencies and product architecture
+> - Each item should represent an end-to-end functional and testable feature
+> - Effort scale: XS (1 day), S (2-3 days), M (1 week), L (2 weeks), XL (3+ weeks)
