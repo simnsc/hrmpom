@@ -28,6 +28,7 @@
 - **Unit Tests:** Vitest (Angular Default seit v19)
 - **E2E Tests:** Optional (Playwright oder Cypress)
 - **Linting:** ESLint mit Angular-Regeln
+- **Formatting:** Prettier
 
 ## Development
 - **Dev Server:** Vite Dev Server
