@@ -1,5 +1,6 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { SettingsAdapter } from '../../features/settings/settings.adapter';
+import { TimeStore } from '../../features/time/time.store';
 
 /**
  * Signal-based store for managing settings state.
@@ -11,6 +12,7 @@ export class SettingsPageStore {
     // ===========================================================================================
 
     private readonly adapter = inject(SettingsAdapter);
+    private readonly timeStore = inject(TimeStore);
 
     // ===========================================================================================
     // ==== Private properties
@@ -18,7 +20,6 @@ export class SettingsPageStore {
 
     private readonly _workMinutes = signal(0);
     private readonly _breakMinutes = signal(0);
-    private readonly _isLocked = signal(false);
 
     // ===========================================================================================
     // ==== Public properties
@@ -31,7 +32,10 @@ export class SettingsPageStore {
     readonly breakMinutes = this._breakMinutes.asReadonly();
 
     /** Whether settings are locked (e.g., timer is running). */
-    readonly isLocked = this._isLocked.asReadonly();
+    readonly isLocked = computed(() => {
+        const status = this.timeStore.status();
+        return status === 'running' || status === 'paused';
+    });
 
     // ===========================================================================================
     // ==== Constructor
@@ -50,7 +54,6 @@ export class SettingsPageStore {
         const settings = this.adapter.load();
         this._workMinutes.set(settings.workMinutes);
         this._breakMinutes.set(settings.breakMinutes);
-        this._isLocked.set(settings.isLocked);
     }
 
     // ===========================================================================================
@@ -59,7 +62,7 @@ export class SettingsPageStore {
 
     /** Updates work minutes in the store. Ignored when locked. */
     setWorkMinutes(value: number): void {
-        if (this._isLocked()) {
+        if (this.isLocked()) {
             return;
         }
         this._workMinutes.set(value);
@@ -67,15 +70,10 @@ export class SettingsPageStore {
 
     /** Updates break minutes in the store. Ignored when locked. */
     setBreakMinutes(value: number): void {
-        if (this._isLocked()) {
+        if (this.isLocked()) {
             return;
         }
         this._breakMinutes.set(value);
-    }
-
-    /** Sets the locked state. */
-    setLocked(value: boolean): void {
-        this._isLocked.set(value);
     }
 
     // ===========================================================================================

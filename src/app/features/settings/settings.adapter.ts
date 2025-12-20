@@ -27,7 +27,6 @@ export class SettingsAdapter {
         return {
             workMinutes: workMinutes ?? DEFAULT_SETTINGS.workMinutes,
             breakMinutes: breakMinutes ?? DEFAULT_SETTINGS.breakMinutes,
-            isLocked: DEFAULT_SETTINGS.isLocked,
         };
     }
 

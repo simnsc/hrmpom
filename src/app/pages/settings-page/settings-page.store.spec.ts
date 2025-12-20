@@ -2,19 +2,23 @@ import { TestBed } from '@angular/core/testing';
 import { SettingsPageStore } from './settings-page.store';
 import { SettingsAdapter } from '../../features/settings/settings.adapter';
 import { DEFAULT_SETTINGS } from '../../features/settings/settings.model';
+import { TimeStore } from '../../features/time/time.store';
 
 describe('SettingsStore', () => {
     let store: SettingsPageStore;
     let adapter: SettingsAdapter;
+    let timeStore: TimeStore;
 
     beforeEach(() => {
         localStorage.clear();
         TestBed.configureTestingModule({});
         adapter = TestBed.inject(SettingsAdapter);
+        timeStore = TestBed.inject(TimeStore);
         store = TestBed.inject(SettingsPageStore);
     });
 
     afterEach(() => {
+        timeStore.reset();
         localStorage.clear();
     });
 
@@ -22,7 +26,7 @@ describe('SettingsStore', () => {
         it('should load defaults when no stored values exist', () => {
             expect(store.workMinutes()).toBe(DEFAULT_SETTINGS.workMinutes);
             expect(store.breakMinutes()).toBe(DEFAULT_SETTINGS.breakMinutes);
-            expect(store.isLocked()).toBe(DEFAULT_SETTINGS.isLocked);
+            expect(store.isLocked()).toBe(false);
         });
 
         it('should load stored values when they exist', () => {
@@ -46,7 +50,8 @@ describe('SettingsStore', () => {
         });
 
         it('should not update work minutes when locked', () => {
-            store.setLocked(true);
+            timeStore.setInitialDurationSeconds(60);
+            timeStore.start();
             store.setWorkMinutes(30);
             expect(store.workMinutes()).toBe(DEFAULT_SETTINGS.workMinutes);
         });
@@ -59,7 +64,8 @@ describe('SettingsStore', () => {
         });
 
         it('should not update break minutes when locked', () => {
-            store.setLocked(true);
+            timeStore.setInitialDurationSeconds(60);
+            timeStore.start();
             store.setBreakMinutes(10);
             expect(store.breakMinutes()).toBe(DEFAULT_SETTINGS.breakMinutes);
         });
@@ -83,15 +89,28 @@ describe('SettingsStore', () => {
         });
     });
 
-    describe('computed settings', () => {
-        it('should provide computed settings object', () => {
-            store.setWorkMinutes(50);
-            store.setBreakMinutes(15);
-            store.setLocked(true);
+    describe('isLocked', () => {
+        it('should be true when timer is running', () => {
+            timeStore.setInitialDurationSeconds(60);
+            timeStore.start();
 
-            expect(store.workMinutes()).toBe(50);
-            expect(store.breakMinutes()).toBe(15);
             expect(store.isLocked()).toBe(true);
+        });
+
+        it('should be true when timer is paused', () => {
+            timeStore.setInitialDurationSeconds(60);
+            timeStore.start();
+            timeStore.pause();
+
+            expect(store.isLocked()).toBe(true);
+        });
+
+        it('should be false when timer is stopped', () => {
+            timeStore.setInitialDurationSeconds(60);
+            timeStore.start();
+            timeStore.stop();
+
+            expect(store.isLocked()).toBe(false);
         });
     });
 });

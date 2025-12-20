@@ -21,7 +21,6 @@ describe('SettingsAdapter', () => {
 
             expect(settings.workMinutes).toBe(DEFAULT_SETTINGS.workMinutes);
             expect(settings.breakMinutes).toBe(DEFAULT_SETTINGS.breakMinutes);
-            expect(settings.isLocked).toBe(DEFAULT_SETTINGS.isLocked);
         });
 
         it('should return stored values when they exist', () => {

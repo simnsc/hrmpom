@@ -7,9 +7,6 @@ export interface Settings {
 
     /** Break duration in minutes. Default: 5 */
     breakMinutes: number;
-
-    /** Whether settings are locked (e.g., timer is running). Default: false */
-    isLocked: boolean;
 }
 
 /**
@@ -18,5 +15,4 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
     workMinutes: 25,
     breakMinutes: 5,
-    isLocked: false,
 };

@@ -2,10 +2,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SettingsPageComponent } from './settings-page.component';
 import { SettingsPageStore } from './settings-page.store';
 import { DEFAULT_SETTINGS } from '../../features/settings/settings.model';
+import { TimeStore } from '../../features/time/time.store';
 
 describe('SettingsComponent', () => {
     let fixture: ComponentFixture<SettingsPageComponent>;
     let store: SettingsPageStore;
+    let timeStore: TimeStore;
 
     beforeEach(async () => {
         localStorage.clear();
@@ -15,10 +17,12 @@ describe('SettingsComponent', () => {
 
         fixture = TestBed.createComponent(SettingsPageComponent);
         store = TestBed.inject(SettingsPageStore);
+        timeStore = TestBed.inject(TimeStore);
         fixture.detectChanges();
     });
 
     afterEach(() => {
+        timeStore.reset();
         localStorage.clear();
     });
 
@@ -52,7 +56,8 @@ describe('SettingsComponent', () => {
     });
 
     it('should disable inputs when locked', async () => {
-        store.setLocked(true);
+        timeStore.setInitialDurationSeconds(60);
+        timeStore.start();
         fixture.detectChanges();
         await fixture.whenStable();
         fixture.detectChanges();
@@ -63,7 +68,8 @@ describe('SettingsComponent', () => {
     });
 
     it('should show locked hint when locked', () => {
-        store.setLocked(true);
+        timeStore.setInitialDurationSeconds(60);
+        timeStore.start();
         fixture.detectChanges();
 
         const hint = fixture.nativeElement.querySelector('p.text-amber-600');
