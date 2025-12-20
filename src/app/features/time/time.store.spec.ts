@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { SettingsAdapter } from '../settings/settings.adapter';
-import { DEFAULT_SETTINGS } from '../settings/settings.model';
+import { DEFAULT_SETTINGS } from '../../model/settings.model';
 import { TimeStore } from './time.store';
 
 describe('TimeStore', () => {

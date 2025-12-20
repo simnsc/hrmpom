@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { Task } from './task.model';
+import { Task } from '../../model/task.model';
 import { TasksAdapter } from './tasks.adapter';
 
 @Injectable({ providedIn: 'root' })
@@ -77,6 +77,8 @@ export class TasksStore {
             return;
         }
 
+        // Starting a task re-opens it.
+        this.setSolved(taskId, false);
         this._activeTaskId.set(taskId);
     }
 
@@ -95,6 +97,26 @@ export class TasksStore {
             }
 
             return new Task(task.id, task.title, task.createdAtMs, !task.isSolved);
+        });
+
+        this._tasks.set(nextTasks);
+        this.tasksAdapter.saveAll(nextTasks);
+    }
+
+    /**
+     * Sets the solved state explicitly (useful to avoid accidental toggling).
+     */
+    setSolved(taskId: string, isSolved: boolean): void {
+        const nextTasks = this._tasks().map((task) => {
+            if (task.id !== taskId) {
+                return task;
+            }
+
+            if (task.isSolved === isSolved) {
+                return task;
+            }
+
+            return new Task(task.id, task.title, task.createdAtMs, isSolved);
         });
 
         this._tasks.set(nextTasks);

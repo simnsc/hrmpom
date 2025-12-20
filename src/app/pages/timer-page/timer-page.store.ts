@@ -77,6 +77,11 @@ export class TimerPageStore {
     }
 
     stop(): void {
+        const activeTaskId = this.tasksStore.activeTaskId();
+        if (activeTaskId !== null) {
+            this.tasksStore.setSolved(activeTaskId, true);
+        }
+
         this.tasksStore.clearActiveTask();
         // "Wie gewohnt": Stop setzt auf die Work-Dauer zurück.
         this._phase.set('work');

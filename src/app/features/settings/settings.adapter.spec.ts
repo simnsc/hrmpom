@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { SettingsAdapter } from './settings.adapter';
-import { DEFAULT_SETTINGS } from './settings.model';
+import { DEFAULT_SETTINGS } from '../../model/settings.model';
 
 describe('SettingsAdapter', () => {
     let adapter: SettingsAdapter;

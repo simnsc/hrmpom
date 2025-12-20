@@ -1,4 +1,4 @@
-import { uuid } from '../../util/uuid';
+import { uuid } from '../util/uuid';
 
 /**
  * Represents a task that can be serialized for storage or transmission.

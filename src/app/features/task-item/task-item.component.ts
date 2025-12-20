@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { DatePipe } from '@angular/common';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { CheckboxComponent } from '../../shared/components/checkbox/checkbox.component';
-import { Task } from './task.model';
+import { Task } from '../../model/task.model';
 
 @Component({
     selector: 'app-task-item',
@@ -25,6 +25,7 @@ export class TaskItemComponent {
     toggleSolved = output<string>();
     deleteTask = output<string>();
     startTask = output<string>();
+    finishTask = output<void>();
 
     // ===========================================================================================
     // ==== Events
@@ -40,5 +41,9 @@ export class TaskItemComponent {
 
     protected onStartTask(): void {
         this.startTask.emit(this.task().id);
+    }
+
+    protected onFinishTask(): void {
+        this.finishTask.emit();
     }
 }

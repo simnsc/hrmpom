@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { StorageUtil } from '../../util/storage-util';
-import { SerializableTask, Task } from './task.model';
+import { SerializableTask, Task } from '../../model/task.model';
 
 const STORAGE_KEYS = {
     tasks: 'tasks_all',

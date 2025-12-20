@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { StorageUtil } from '../../util/storage-util';
-import { DEFAULT_SETTINGS, type Settings } from './settings.model';
+import { DEFAULT_SETTINGS, type Settings } from '../../model/settings.model';
 
 /** Storage keys for settings values. */
 const STORAGE_KEYS = {

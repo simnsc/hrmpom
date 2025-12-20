@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { TasksAdapter } from './tasks.adapter';
-import { Task } from './task.model';
+import { Task } from '../../model/task.model';
 import { TasksStore } from './tasks.store';
 
 describe('TasksStore', () => {
@@ -91,6 +91,19 @@ describe('TasksStore', () => {
 
         store.startTask(b.id);
         expect(store.activeTaskId()).toBe(b.id);
+    });
+
+    it('should reset solved state to false when starting a task', () => {
+        store = TestBed.inject(TasksStore);
+        store.createTask('A');
+
+        const taskId = store.tasks()[0].id;
+        store.toggleSolved(taskId);
+        expect(store.tasks()[0].isSolved).toBe(true);
+
+        store.startTask(taskId);
+        expect(store.tasks()[0].isSolved).toBe(false);
+        expect(adapter.loadAll()[0].isSolved).toBe(false);
     });
 
     it('should not set active task when id does not exist', () => {

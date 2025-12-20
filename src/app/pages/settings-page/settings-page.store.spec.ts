@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { SettingsPageStore } from './settings-page.store';
 import { SettingsAdapter } from '../../features/settings/settings.adapter';
-import { DEFAULT_SETTINGS } from '../../features/settings/settings.model';
+import { DEFAULT_SETTINGS } from '../../model/settings.model';
 import { TimeStore } from '../../features/time/time.store';
 
 describe('SettingsStore', () => {

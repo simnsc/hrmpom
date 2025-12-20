@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SettingsPageComponent } from './settings-page.component';
 import { SettingsPageStore } from './settings-page.store';
-import { DEFAULT_SETTINGS } from '../../features/settings/settings.model';
+import { DEFAULT_SETTINGS } from '../../model/settings.model';
 import { TimeStore } from '../../features/time/time.store';
 
 describe('SettingsComponent', () => {

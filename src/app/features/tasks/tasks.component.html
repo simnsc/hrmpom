@@ -16,9 +16,11 @@
     <div class="mt-4">
         @if (store.tasks().length === 0) {
             <p class="text-sm text-slate-600">Noch keine Aufgaben.</p>
+        } @else if (visibleTasks().length === 0) {
+            <p class="text-sm text-slate-600">Keine weiteren Aufgaben.</p>
         } @else {
             <ul class="space-y-2">
-                @for (task of store.tasks(); track task.id) {
+                @for (task of visibleTasks(); track task.id) {
                     <app-task-item
                         [task]="task"
                         [isActive]="store.activeTaskId() === task.id"

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { TimeStore } from '../time/time.store';
-import { TaskItemComponent } from './task-item.component';
+import { TaskItemComponent } from '../task-item/task-item.component';
 import { TasksStore } from './tasks.store';
 
 @Component({
@@ -52,5 +52,10 @@ export class TasksComponent {
         const total = this.store.tasks().length;
         const solved = this.store.tasks().filter((task) => task.isSolved).length;
         return `${solved} / ${total} erledigt`;
+    });
+
+    protected readonly visibleTasks = computed(() => {
+        const activeTaskId = this.store.activeTaskId();
+        return this.store.tasks().filter((task) => task.id !== activeTaskId);
     });
 }
