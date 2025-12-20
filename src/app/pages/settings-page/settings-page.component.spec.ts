@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SettingsComponent } from './settings.component';
-import { SettingsStore } from './settings.store';
-import { DEFAULT_SETTINGS } from './settings.model';
+import { SettingsPageComponent } from './settings-page.component';
+import { SettingsPageStore } from './settings-page.store';
+import { DEFAULT_SETTINGS } from '../../features/settings/settings.model';
 
 describe('SettingsComponent', () => {
-    let fixture: ComponentFixture<SettingsComponent>;
-    let store: SettingsStore;
+    let fixture: ComponentFixture<SettingsPageComponent>;
+    let store: SettingsPageStore;
 
     beforeEach(async () => {
         localStorage.clear();
         await TestBed.configureTestingModule({
-            imports: [SettingsComponent],
+            imports: [SettingsPageComponent],
         }).compileComponents();
 
-        fixture = TestBed.createComponent(SettingsComponent);
-        store = TestBed.inject(SettingsStore);
+        fixture = TestBed.createComponent(SettingsPageComponent);
+        store = TestBed.inject(SettingsPageStore);
         fixture.detectChanges();
     });
 

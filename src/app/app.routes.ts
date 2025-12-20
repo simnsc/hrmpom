@@ -9,16 +9,19 @@ export const routes: Routes = [
     {
         path: 'settings',
         loadComponent: () =>
-            import('./features/settings/settings.component').then((m) => m.SettingsComponent),
+            import('./pages/settings-page/settings-page.component').then(
+                (m) => m.SettingsPageComponent,
+            ),
     },
     {
         path: 'timer',
         loadComponent: () =>
-            import('./features/timer/timer.component').then((m) => m.TimerComponent),
+            import('./pages/timer-page/timer-page.component').then((m) => m.TimerPageComponent),
     },
     {
         path: 'log',
-        loadComponent: () => import('./features/log/log.component').then((m) => m.LogComponent),
+        loadComponent: () =>
+            import('./pages/log-page/log-page.component').then((m) => m.LogPageComponent),
     },
     {
         path: '**',

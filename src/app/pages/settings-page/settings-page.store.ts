@@ -1,11 +1,11 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { SettingsAdapter } from './settings.adapter';
+import { SettingsAdapter } from '../../features/settings/settings.adapter';
 
 /**
  * Signal-based store for managing settings state.
  */
 @Injectable()
-export class SettingsStore {
+export class SettingsPageStore {
     // ===========================================================================================
     // ==== DI
     // ===========================================================================================

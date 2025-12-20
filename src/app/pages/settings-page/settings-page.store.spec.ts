@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
-import { SettingsStore } from './settings.store';
-import { SettingsAdapter } from './settings.adapter';
-import { DEFAULT_SETTINGS } from './settings.model';
+import { SettingsPageStore } from './settings-page.store';
+import { SettingsAdapter } from '../../features/settings/settings.adapter';
+import { DEFAULT_SETTINGS } from '../../features/settings/settings.model';
 
 describe('SettingsStore', () => {
-    let store: SettingsStore;
+    let store: SettingsPageStore;
     let adapter: SettingsAdapter;
 
     beforeEach(() => {
         localStorage.clear();
         TestBed.configureTestingModule({});
         adapter = TestBed.inject(SettingsAdapter);
-        store = TestBed.inject(SettingsStore);
+        store = TestBed.inject(SettingsPageStore);
     });
 
     afterEach(() => {
@@ -32,7 +32,7 @@ describe('SettingsStore', () => {
             // Re-create store to test loading
             TestBed.resetTestingModule();
             TestBed.configureTestingModule({});
-            const newStore = TestBed.inject(SettingsStore);
+            const newStore = TestBed.inject(SettingsPageStore);
 
             expect(newStore.workMinutes()).toBe(40);
             expect(newStore.breakMinutes()).toBe(8);
