@@ -21,6 +21,7 @@ export class TimeStore {
 
     private endAtMs: number | null = null;
     private timeoutId: number | null = null;
+    private readonly finishedListeners = new Set<() => void>();
 
     // ===========================================================================================
     // ==== Public state
@@ -57,6 +58,32 @@ export class TimeStore {
     // ===========================================================================================
     // ==== Actions
     // ===========================================================================================
+
+    /**
+     * Registers a callback that fires exactly when the timer finishes (reaches 0).
+     * Returns an unsubscribe function.
+     */
+    onFinished(listener: () => void): () => void {
+        this.finishedListeners.add(listener);
+        return () => this.finishedListeners.delete(listener);
+    }
+
+    /**
+     * Updates the configured duration for the next start/stop reset.
+     *
+     * Note: This does NOT affect a currently running timer.
+     * - When idle/stopped/finished, the displayed remaining time is updated to match.
+     * - When paused, the remaining time is kept so "resume" stays correct.
+     */
+    setInitialDurationSeconds(seconds: number): void {
+        const safeSeconds = Math.max(0, Math.floor(seconds));
+        this._initialDurationSeconds.set(safeSeconds);
+
+        const status = this._status();
+        if (status === 'idle' || status === 'stopped' || status === 'finished') {
+            this._remainingMs.set(safeSeconds * 1000);
+        }
+    }
 
     start(): void {
         if (this._status() === 'running') {
@@ -127,6 +154,13 @@ export class TimeStore {
             this._status.set('finished');
             this.endAtMs = null;
             this.clearScheduledTick();
+            for (const listener of Array.from(this.finishedListeners)) {
+                try {
+                    listener();
+                } catch {
+                    // ignore listener errors
+                }
+            }
             return;
         }
 

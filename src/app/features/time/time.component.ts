@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ButtonComponent } from '../../shared/button/button.component';
-import { TimeStore } from './time.store';
+import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 
 @Component({
     selector: 'app-time',
@@ -8,6 +8,9 @@ import { TimeStore } from './time.store';
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <div class="rounded-lg border border-slate-200 bg-white p-4">
+            <p class="text-sm font-medium text-slate-600">
+                {{ store.phaseLabel() }}
+            </p>
             <p class="mt-1 mb-5 font-mono text-4xl font-semibold" aria-live="polite">
                 {{ store.remainingMmSs() }}
             </p>
@@ -37,5 +40,5 @@ import { TimeStore } from './time.store';
     `,
 })
 export class TimeComponent {
-    protected readonly store = inject(TimeStore);
+    protected readonly store = inject(TimerPageStore);
 }

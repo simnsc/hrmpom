@@ -115,4 +115,19 @@ describe('TimeStore', () => {
         expect(formatSecondsToMmSs(9)).toBe('00:09');
         expect(formatSecondsToMmSs(65)).toBe('01:05');
     });
+
+    it('setInitialDurationSeconds should not override remaining while paused', () => {
+        setNowMs(0);
+        store.start();
+
+        setNowMs(5_000);
+        store.refresh();
+        store.pause();
+
+        const remainingWhilePaused = store.remainingSeconds();
+        store.setInitialDurationSeconds(100);
+
+        expect(store.initialDurationSeconds()).toBe(100);
+        expect(store.remainingSeconds()).toBe(remainingWhilePaused);
+    });
 });
