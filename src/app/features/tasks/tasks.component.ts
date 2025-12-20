@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { ButtonComponent } from '../../shared/button/button.component';
 import { TimeStore } from '../time/time.store';
 import { TaskItemComponent } from './task-item.component';
@@ -17,6 +18,7 @@ export class TasksComponent {
 
     protected readonly store = inject(TasksStore);
     private readonly timeStore = inject(TimeStore);
+    private readonly timerPageStore = inject(TimerPageStore);
 
     // ===========================================================================================
     // ==== Creation
@@ -35,6 +37,11 @@ export class TasksComponent {
 
         this.store.resetAll();
         this.timeStore.reset();
+    }
+
+    protected onStartTask(taskId: string): void {
+        this.store.startTask(taskId);
+        this.timerPageStore.start();
     }
 
     // ===========================================================================================

@@ -1,0 +1,41 @@
+import { TestBed } from '@angular/core/testing';
+
+import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
+import { TimeStore } from '../time/time.store';
+import { TasksAdapter } from './tasks.adapter';
+import { TasksComponent } from './tasks.component';
+import { TasksStore } from './tasks.store';
+
+describe('TasksComponent', () => {
+    it('should start the timer when a task is started', () => {
+        let startCalls = 0;
+        const timerPageStore = {
+            start: () => {
+                startCalls += 1;
+            },
+        };
+
+        TestBed.configureTestingModule({
+            imports: [TasksComponent],
+            providers: [
+                TasksAdapter,
+                TasksStore,
+                { provide: TimerPageStore, useValue: timerPageStore },
+                { provide: TimeStore, useValue: { reset: () => undefined } },
+            ],
+        });
+
+        const fixture = TestBed.createComponent(TasksComponent);
+        const component = fixture.componentInstance;
+
+        const store = (component as unknown as { store: TasksStore }).store;
+
+        store.createTask('A');
+        const taskId = store.tasks()[0].id;
+
+        (component as unknown as { onStartTask: (id: string) => void }).onStartTask(taskId);
+
+        expect(store.activeTaskId()).toBe(taskId);
+        expect(startCalls).toBe(1);
+    });
+});

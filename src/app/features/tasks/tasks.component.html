@@ -21,8 +21,10 @@
                 @for (task of store.tasks(); track task.id) {
                     <app-task-item
                         [task]="task"
+                        [isActive]="store.activeTaskId() === task.id"
                         (toggleSolved)="store.toggleSolved($event)"
                         (deleteTask)="store.delete($event)"
+                        (startTask)="onStartTask($event)"
                     />
                 }
             </ul>

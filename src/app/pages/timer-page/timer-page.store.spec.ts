@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { SettingsAdapter } from '../../features/settings/settings.adapter';
+import { TasksAdapter } from '../../features/tasks/tasks.adapter';
+import { TasksStore } from '../../features/tasks/tasks.store';
 import { TimeStore } from '../../features/time/time.store';
 import { TimerPageStore } from './timer-page.store';
 
 describe('TimerPageStore', () => {
     let store: TimerPageStore;
+    let tasksStore: TasksStore;
     let timeStore: TimeStore;
     let adapter: SettingsAdapter;
 
@@ -27,7 +30,7 @@ describe('TimerPageStore', () => {
         nowMs = 0;
 
         TestBed.configureTestingModule({
-            providers: [SettingsAdapter, TimeStore, TimerPageStore],
+            providers: [SettingsAdapter, TasksAdapter, TasksStore, TimeStore, TimerPageStore],
         });
 
         adapter = TestBed.inject(SettingsAdapter);
@@ -35,6 +38,7 @@ describe('TimerPageStore', () => {
         adapter.saveBreakMinutes(5);
 
         timeStore = TestBed.inject(TimeStore);
+        tasksStore = TestBed.inject(TasksStore);
         store = TestBed.inject(TimerPageStore);
     });
 
@@ -76,5 +80,15 @@ describe('TimerPageStore', () => {
         expect(store.phase()).toBe('work');
         expect(store.remainingMmSs()).toBe('01:00');
     });
-});
 
+    it('stop should clear the active task', () => {
+        tasksStore.createTask('A');
+        const taskId = tasksStore.tasks()[0].id;
+        tasksStore.startTask(taskId);
+        expect(tasksStore.activeTaskId()).toBe(taskId);
+
+        store.stop();
+
+        expect(tasksStore.activeTaskId()).toBe(null);
+    });
+});

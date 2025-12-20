@@ -1,5 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { SettingsAdapter } from '../../features/settings/settings.adapter';
+import { TasksStore } from '../../features/tasks/tasks.store';
 import { TimeStore } from '../../features/time/time.store';
 
 export type TimerPhase = 'work' | 'break';
@@ -11,6 +12,7 @@ export class TimerPageStore {
     // ===========================================================================================
 
     private readonly settingsAdapter = inject(SettingsAdapter);
+    private readonly tasksStore = inject(TasksStore);
     private readonly timeStore = inject(TimeStore);
 
     // ===========================================================================================
@@ -75,6 +77,7 @@ export class TimerPageStore {
     }
 
     stop(): void {
+        this.tasksStore.clearActiveTask();
         // "Wie gewohnt": Stop setzt auf die Work-Dauer zurück.
         this._phase.set('work');
         this.applyDurationForPhase('work');

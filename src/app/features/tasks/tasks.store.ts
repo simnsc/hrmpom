@@ -9,6 +9,9 @@ export class TasksStore {
     private readonly _tasks = signal<Task[]>([]);
     readonly tasks = this._tasks.asReadonly();
 
+    private readonly _activeTaskId = signal<string | null>(null);
+    readonly activeTaskId = this._activeTaskId.asReadonly();
+
     constructor() {
         this._tasks.set(this.tasksAdapter.loadAll());
     }
@@ -60,6 +63,25 @@ export class TasksStore {
     resetAll(): void {
         this._tasks.set([]);
         this.tasksAdapter.saveAll([]);
+
+        this._activeTaskId.set(null);
+    }
+
+    // ===========================================================================================
+    // ==== Active Task
+    // ===========================================================================================
+
+    startTask(taskId: string): void {
+        const exists = this._tasks().some((task) => task.id === taskId);
+        if (!exists) {
+            return;
+        }
+
+        this._activeTaskId.set(taskId);
+    }
+
+    clearActiveTask(): void {
+        this._activeTaskId.set(null);
     }
 
     // ===========================================================================================
@@ -84,6 +106,10 @@ export class TasksStore {
     // ===========================================================================================
 
     delete(taskId: string): void {
+        if (this._activeTaskId() === taskId) {
+            return;
+        }
+
         const nextTasks = this._tasks().filter((task) => task.id !== taskId);
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);

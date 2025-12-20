@@ -8,9 +8,6 @@ import { Task } from './task.model';
     selector: 'app-task-item',
     imports: [ButtonComponent, CheckboxComponent, DatePipe],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    host: {
-        class: 'flex items-start justify-between gap-3 rounded-md border border-slate-200 p-3',
-    },
     templateUrl: './task-item.component.html',
 })
 export class TaskItemComponent {
@@ -19,6 +16,7 @@ export class TaskItemComponent {
     // ===========================================================================================
 
     task = input.required<Task>();
+    isActive = input(false);
 
     // ===========================================================================================
     // ==== Outputs
@@ -26,6 +24,7 @@ export class TaskItemComponent {
 
     toggleSolved = output<string>();
     deleteTask = output<string>();
+    startTask = output<string>();
 
     // ===========================================================================================
     // ==== Events
@@ -37,5 +36,9 @@ export class TaskItemComponent {
 
     protected onDeleteTask(): void {
         this.deleteTask.emit(this.task().id);
+    }
+
+    protected onStartTask(): void {
+        this.startTask.emit(this.task().id);
     }
 }

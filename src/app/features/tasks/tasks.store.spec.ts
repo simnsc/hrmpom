@@ -79,6 +79,40 @@ describe('TasksStore', () => {
         expect(adapter.loadAll().length).toBe(0);
     });
 
+    it('should mark exactly one task as active', () => {
+        store = TestBed.inject(TasksStore);
+        store.createTask('A');
+        store.createTask('B');
+
+        const [b, a] = store.tasks();
+
+        store.startTask(a.id);
+        expect(store.activeTaskId()).toBe(a.id);
+
+        store.startTask(b.id);
+        expect(store.activeTaskId()).toBe(b.id);
+    });
+
+    it('should not set active task when id does not exist', () => {
+        store = TestBed.inject(TasksStore);
+        store.createTask('A');
+
+        store.startTask('does-not-exist');
+        expect(store.activeTaskId()).toBe(null);
+    });
+
+    it('should prevent deleting the active task', () => {
+        store = TestBed.inject(TasksStore);
+        store.createTask('A');
+
+        const taskId = store.tasks()[0].id;
+        store.startTask(taskId);
+        store.delete(taskId);
+
+        expect(store.tasks().length).toBe(1);
+        expect(adapter.loadAll().length).toBe(1);
+    });
+
     it('should load tasks from storage on initialization', () => {
         adapter.saveAll([new Task('1', 'X', 10, false)]);
 
