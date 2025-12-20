@@ -4,7 +4,7 @@ import { SettingsAdapter } from '../../features/settings/settings.adapter';
 /**
  * Signal-based store for managing settings state.
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class SettingsPageStore {
     // ===========================================================================================
     // ==== DI
@@ -59,13 +59,17 @@ export class SettingsPageStore {
 
     /** Updates work minutes in the store. Ignored when locked. */
     setWorkMinutes(value: number): void {
-        if (this._isLocked()) return;
+        if (this._isLocked()) {
+            return;
+        }
         this._workMinutes.set(value);
     }
 
     /** Updates break minutes in the store. Ignored when locked. */
     setBreakMinutes(value: number): void {
-        if (this._isLocked()) return;
+        if (this._isLocked()) {
+            return;
+        }
         this._breakMinutes.set(value);
     }
 

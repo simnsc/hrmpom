@@ -1,13 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TimeComponent } from '../../features/time/time.component';
 
 @Component({
     selector: 'app-timer',
+    imports: [TimeComponent],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
-        <section class="space-y-2">
-            <h1 class="text-xl font-semibold">Wecker</h1>
-            <p class="text-sm text-slate-600">Placeholder view – no logic yet.</p>
-        </section>
-    `,
+    templateUrl: `timer-page.component.html`,
 })
 export class TimerPageComponent {}

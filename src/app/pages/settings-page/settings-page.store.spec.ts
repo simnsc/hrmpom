@@ -89,9 +89,9 @@ describe('SettingsStore', () => {
             store.setBreakMinutes(15);
             store.setLocked(true);
 
-            expect(store.workMinutes).toBe(50);
-            expect(store.breakMinutes).toBe(15);
-            expect(store.isLocked).toBe(true);
+            expect(store.workMinutes()).toBe(50);
+            expect(store.breakMinutes()).toBe(15);
+            expect(store.isLocked()).toBe(true);
         });
     });
 });

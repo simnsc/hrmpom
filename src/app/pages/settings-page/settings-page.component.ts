@@ -7,7 +7,6 @@ import { SettingsAdapter } from '../../features/settings/settings.adapter';
     selector: 'app-settings',
     imports: [NumberInputComponent],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [SettingsPageStore, SettingsAdapter],
     templateUrl: './settings-page.component.html',
 })
 export class SettingsPageComponent {

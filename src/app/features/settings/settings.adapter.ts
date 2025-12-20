@@ -11,7 +11,7 @@ const STORAGE_KEYS = {
 /**
  * Adapter for persisting and loading settings from LocalStorage via StorageUtil.
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class SettingsAdapter {
     private readonly storage = StorageUtil.local;
 
