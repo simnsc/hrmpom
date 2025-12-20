@@ -21,16 +21,19 @@ describe('SettingsAdapter', () => {
 
             expect(settings.workMinutes).toBe(DEFAULT_SETTINGS.workMinutes);
             expect(settings.breakMinutes).toBe(DEFAULT_SETTINGS.breakMinutes);
+            expect(settings.longBreakMinutes).toBe(DEFAULT_SETTINGS.longBreakMinutes);
         });
 
         it('should return stored values when they exist', () => {
             adapter.saveWorkMinutes(30);
             adapter.saveBreakMinutes(10);
+            adapter.saveLongBreakMinutes(20);
 
             const settings = adapter.load();
 
             expect(settings.workMinutes).toBe(30);
             expect(settings.breakMinutes).toBe(10);
+            expect(settings.longBreakMinutes).toBe(20);
         });
     });
 
@@ -56,6 +59,22 @@ describe('SettingsAdapter', () => {
 
             const settings = adapter.load();
             expect(settings.breakMinutes).toBe(0);
+        });
+    });
+
+    describe('saveLongBreakMinutes', () => {
+        it('should persist long break minutes and retrieve via load', () => {
+            adapter.saveLongBreakMinutes(25);
+
+            const settings = adapter.load();
+            expect(settings.longBreakMinutes).toBe(25);
+        });
+
+        it('should allow zero for long break minutes', () => {
+            adapter.saveLongBreakMinutes(0);
+
+            const settings = adapter.load();
+            expect(settings.longBreakMinutes).toBe(0);
         });
     });
 });

@@ -26,12 +26,14 @@ describe('SettingsStore', () => {
         it('should load defaults when no stored values exist', () => {
             expect(store.workMinutes()).toBe(DEFAULT_SETTINGS.workMinutes);
             expect(store.breakMinutes()).toBe(DEFAULT_SETTINGS.breakMinutes);
+            expect(store.longBreakMinutes()).toBe(DEFAULT_SETTINGS.longBreakMinutes);
             expect(store.isLocked()).toBe(false);
         });
 
         it('should load stored values when they exist', () => {
             adapter.saveWorkMinutes(40);
             adapter.saveBreakMinutes(8);
+            adapter.saveLongBreakMinutes(22);
 
             // Re-create store to test loading
             TestBed.resetTestingModule();
@@ -40,6 +42,7 @@ describe('SettingsStore', () => {
 
             expect(newStore.workMinutes()).toBe(40);
             expect(newStore.breakMinutes()).toBe(8);
+            expect(newStore.longBreakMinutes()).toBe(22);
         });
     });
 
@@ -71,6 +74,20 @@ describe('SettingsStore', () => {
         });
     });
 
+    describe('setLongBreakMinutes', () => {
+        it('should update long break minutes in store', () => {
+            store.setLongBreakMinutes(20);
+            expect(store.longBreakMinutes()).toBe(20);
+        });
+
+        it('should not update long break minutes when locked', () => {
+            timeStore.setInitialDurationSeconds(60);
+            timeStore.start();
+            store.setLongBreakMinutes(20);
+            expect(store.longBreakMinutes()).toBe(DEFAULT_SETTINGS.longBreakMinutes);
+        });
+    });
+
     describe('persist methods', () => {
         it('should persist work minutes to adapter on persistWorkMinutes call', () => {
             store.setWorkMinutes(45);
@@ -86,6 +103,14 @@ describe('SettingsStore', () => {
 
             const loaded = adapter.load();
             expect(loaded.breakMinutes).toBe(12);
+        });
+
+        it('should persist long break minutes to adapter on persistLongBreakMinutes call', () => {
+            store.setLongBreakMinutes(18);
+            store.persistLongBreakMinutes();
+
+            const loaded = adapter.load();
+            expect(loaded.longBreakMinutes).toBe(18);
         });
     });
 

@@ -25,7 +25,19 @@
             (valueChange)="store.setBreakMinutes($event)"
             (blurChange)="store.persistBreakMinutes()"
         />
+    </div>
 
+    <div class="max-w-sm space-y-4">
+        <app-number-input
+            id="long-break-minutes"
+            label="Lange Pause (Minuten)"
+            [value]="store.longBreakMinutes()"
+            [min]="0"
+            [max]="999"
+            [disabled]="store.isLocked()"
+            (valueChange)="store.setLongBreakMinutes($event)"
+            (blurChange)="store.persistLongBreakMinutes()"
+        />
     </div>
 
     @if (store.isLocked()) {

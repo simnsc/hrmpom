@@ -35,7 +35,8 @@ describe('TimerPageStore', () => {
 
         adapter = TestBed.inject(SettingsAdapter);
         adapter.saveWorkMinutes(1);
-        adapter.saveBreakMinutes(5);
+        adapter.saveBreakMinutes(1);
+        adapter.saveLongBreakMinutes(7);
 
         timeStore = TestBed.inject(TimeStore);
         tasksStore = TestBed.inject(TasksStore);
@@ -59,13 +60,83 @@ describe('TimerPageStore', () => {
         store.start();
         expect(store.phase()).toBe('work');
         expect(store.status()).toBe('running');
+        expect(store.workBlocksCompletedInCycle()).toBe(0);
+        expect(store.workBlockInCycle()).toBe(1);
 
         setNowMs(60_000);
         timeStore.refresh();
 
         expect(store.phase()).toBe('break');
         expect(store.status()).toBe('running');
-        expect(store.remainingSeconds()).toBe(5 * 60);
+        expect(store.remainingSeconds()).toBe(1 * 60);
+        expect(store.workBlocksCompletedInCycle()).toBe(1);
+        expect(store.workBlockInCycle()).toBe(1);
+    });
+
+    it('should switch to long break after 4 finished work blocks', () => {
+        // work(1) -> break(1) -> work(1) -> break(1) -> work(1) -> break(1) -> work(1) -> longBreak(7)
+        setNowMs(0);
+        store.start();
+        expect(store.phase()).toBe('work');
+        expect(store.workBlocksCompletedInCycle()).toBe(0);
+        expect(store.workBlockInCycle()).toBe(1);
+
+        // 1st work finished -> break
+        setNowMs(60_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('break');
+        expect(store.workBlocksCompletedInCycle()).toBe(1);
+        expect(store.workBlockInCycle()).toBe(1);
+
+        // 1st break finished -> work
+        setNowMs(120_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('work');
+        expect(store.workBlocksCompletedInCycle()).toBe(1);
+        expect(store.workBlockInCycle()).toBe(2);
+
+        // 2nd work finished -> break
+        setNowMs(180_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('break');
+        expect(store.workBlocksCompletedInCycle()).toBe(2);
+        expect(store.workBlockInCycle()).toBe(2);
+
+        // 2nd break finished -> work
+        setNowMs(240_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('work');
+        expect(store.workBlocksCompletedInCycle()).toBe(2);
+        expect(store.workBlockInCycle()).toBe(3);
+
+        // 3rd work finished -> break
+        setNowMs(300_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('break');
+        expect(store.workBlocksCompletedInCycle()).toBe(3);
+        expect(store.workBlockInCycle()).toBe(3);
+
+        // 3rd break finished -> work
+        setNowMs(360_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('work');
+        expect(store.workBlocksCompletedInCycle()).toBe(3);
+        expect(store.workBlockInCycle()).toBe(4);
+
+        // 4th work finished -> longBreak
+        setNowMs(420_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('longBreak');
+        expect(store.remainingSeconds()).toBe(7 * 60);
+        expect(store.workBlocksCompletedInCycle()).toBe(4);
+        expect(store.workBlockInCycle()).toBe(4);
+
+        // long break finished -> work (new cycle)
+        setNowMs(840_000);
+        timeStore.refresh();
+        expect(store.phase()).toBe('work');
+        expect(store.workBlocksCompletedInCycle()).toBe(0);
+        expect(store.workBlockInCycle()).toBe(1);
     });
 
     it('stop should reset to work phase', () => {
@@ -79,6 +150,8 @@ describe('TimerPageStore', () => {
         store.stop();
         expect(store.phase()).toBe('work');
         expect(store.remainingSeconds()).toBe(1 * 60);
+        expect(store.workBlocksCompletedInCycle()).toBe(0);
+        expect(store.workBlockInCycle()).toBe(1);
     });
 
     it('stop should clear the active task', () => {

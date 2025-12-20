@@ -6,6 +6,7 @@ import { DEFAULT_SETTINGS, type Settings } from '../../model/settings.model';
 const STORAGE_KEYS = {
     workMinutes: 'settings_work_minutes',
     breakMinutes: 'settings_break_minutes',
+    longBreakMinutes: 'settings_long_break_minutes',
 } as const;
 
 /**
@@ -23,10 +24,12 @@ export class SettingsAdapter {
     load(): Settings {
         const workMinutes = this.storage.getNumber(STORAGE_KEYS.workMinutes);
         const breakMinutes = this.storage.getNumber(STORAGE_KEYS.breakMinutes);
+        const longBreakMinutes = this.storage.getNumber(STORAGE_KEYS.longBreakMinutes);
 
         return {
             workMinutes: workMinutes ?? DEFAULT_SETTINGS.workMinutes,
             breakMinutes: breakMinutes ?? DEFAULT_SETTINGS.breakMinutes,
+            longBreakMinutes: longBreakMinutes ?? DEFAULT_SETTINGS.longBreakMinutes,
         };
     }
 
@@ -42,5 +45,10 @@ export class SettingsAdapter {
     /** Saves the break minutes to storage. */
     saveBreakMinutes(value: number): void {
         this.storage.setItem(STORAGE_KEYS.breakMinutes, value);
+    }
+
+    /** Saves the long break minutes to storage. */
+    saveLongBreakMinutes(value: number): void {
+        this.storage.setItem(STORAGE_KEYS.longBreakMinutes, value);
     }
 }

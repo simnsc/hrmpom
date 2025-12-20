@@ -26,21 +26,23 @@ describe('SettingsComponent', () => {
         localStorage.clear();
     });
 
-    it('should render two inputs with German labels', () => {
+    it('should render inputs with German labels', () => {
         const labels: NodeListOf<HTMLLabelElement> =
             fixture.nativeElement.querySelectorAll('label');
         const labelTexts = Array.from(labels).map((l) => l.textContent);
 
         expect(labelTexts.some((t) => t?.includes('Arbeitsdauer'))).toBe(true);
         expect(labelTexts.some((t) => t?.includes('Pausendauer'))).toBe(true);
+        expect(labelTexts.some((t) => t?.includes('Lange Pause'))).toBe(true);
     });
 
     it('should reflect store state in input values', () => {
         const inputs = fixture.nativeElement.querySelectorAll('input[type="number"]');
-        expect(inputs.length).toBe(2);
+        expect(inputs.length).toBe(3);
 
         expect(Number(inputs[0].value)).toBe(DEFAULT_SETTINGS.workMinutes);
         expect(Number(inputs[1].value)).toBe(DEFAULT_SETTINGS.breakMinutes);
+        expect(Number(inputs[2].value)).toBe(DEFAULT_SETTINGS.longBreakMinutes);
     });
 
     it('should reflect updated store values', () => {
@@ -65,6 +67,7 @@ describe('SettingsComponent', () => {
         const inputs = fixture.nativeElement.querySelectorAll('input[type="number"]');
         expect(inputs[0].disabled).toBe(true);
         expect(inputs[1].disabled).toBe(true);
+        expect(inputs[2].disabled).toBe(true);
     });
 
     it('should show locked hint when locked', () => {

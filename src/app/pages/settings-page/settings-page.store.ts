@@ -20,6 +20,7 @@ export class SettingsPageStore {
 
     private readonly _workMinutes = signal(0);
     private readonly _breakMinutes = signal(0);
+    private readonly _longBreakMinutes = signal(0);
 
     // ===========================================================================================
     // ==== Public properties
@@ -30,6 +31,9 @@ export class SettingsPageStore {
 
     /** Current break duration in minutes. */
     readonly breakMinutes = this._breakMinutes.asReadonly();
+
+    /** Current long break duration in minutes. */
+    readonly longBreakMinutes = this._longBreakMinutes.asReadonly();
 
     /** Whether settings are locked (e.g., timer is running). */
     readonly isLocked = computed(() => {
@@ -54,6 +58,7 @@ export class SettingsPageStore {
         const settings = this.adapter.load();
         this._workMinutes.set(settings.workMinutes);
         this._breakMinutes.set(settings.breakMinutes);
+        this._longBreakMinutes.set(settings.longBreakMinutes);
     }
 
     // ===========================================================================================
@@ -76,6 +81,14 @@ export class SettingsPageStore {
         this._breakMinutes.set(value);
     }
 
+    /** Updates long break minutes in the store. Ignored when locked. */
+    setLongBreakMinutes(value: number): void {
+        if (this.isLocked()) {
+            return;
+        }
+        this._longBreakMinutes.set(value);
+    }
+
     // ===========================================================================================
     // ==== Persist settings
     // ===========================================================================================
@@ -88,5 +101,10 @@ export class SettingsPageStore {
     /** Persists current break minutes to storage. Called on blur. */
     persistBreakMinutes(): void {
         this.adapter.saveBreakMinutes(this._breakMinutes());
+    }
+
+    /** Persists current long break minutes to storage. Called on blur. */
+    persistLongBreakMinutes(): void {
+        this.adapter.saveLongBreakMinutes(this._longBreakMinutes());
     }
 }

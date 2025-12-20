@@ -7,6 +7,9 @@ export interface Settings {
 
     /** Break duration in minutes. Default: 5 */
     breakMinutes: number;
+
+    /** Long break duration in minutes. Default: 15 */
+    longBreakMinutes: number;
 }
 
 /**
@@ -15,4 +18,5 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
     workMinutes: 25,
     breakMinutes: 5,
+    longBreakMinutes: 15,
 };
