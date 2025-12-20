@@ -12,7 +12,9 @@
             (valueChange)="store.setWorkMinutes($event)"
             (blurChange)="store.persistWorkMinutes()"
         />
+    </div>
 
+    <div class="max-w-sm space-y-4">
         <app-number-input
             id="break-minutes"
             label="Pausendauer (Minuten)"
@@ -24,10 +26,13 @@
             (blurChange)="store.persistBreakMinutes()"
         />
 
-        @if (store.isLocked()) {
+    </div>
+
+    @if (store.isLocked()) {
+        <div class="max-w-sm space-y-4">
             <p class="text-sm text-amber-600">
                 Einstellungen sind während eines laufenden Timers gesperrt.
             </p>
-        }
-    </div>
+        </div>
+    }
 </section>

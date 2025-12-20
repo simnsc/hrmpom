@@ -6,13 +6,11 @@ import { TasksStore } from './tasks.store';
 describe('TasksStore', () => {
     let adapter: TasksAdapter;
     let store: TasksStore;
-    let originalPrompt: typeof window.prompt;
     let originalDateNow: typeof Date.now;
 
     beforeEach(() => {
         localStorage.clear();
 
-        originalPrompt = window.prompt;
         originalDateNow = Date.now;
 
         TestBed.configureTestingModule({
@@ -25,16 +23,14 @@ describe('TasksStore', () => {
     afterEach(() => {
         localStorage.clear();
 
-        window.prompt = originalPrompt;
         Date.now = originalDateNow;
     });
 
-    it('should create a task from prompt (trimmed title)', () => {
+    it('should create a task (trimmed title)', () => {
         store = TestBed.inject(TasksStore);
-        window.prompt = (() => '  Meine Aufgabe  ') as unknown as typeof window.prompt;
         Date.now = (() => 123) as unknown as typeof Date.now;
 
-        store.createFromPrompt();
+        store.createTask('  Meine Aufgabe  ');
 
         const tasks = store.tasks();
         expect(tasks.length).toBe(1);
@@ -47,26 +43,21 @@ describe('TasksStore', () => {
         expect(stored[0].title).toBe('Meine Aufgabe');
     });
 
-    it('should not create a task when prompt is cancelled', () => {
+    it('should not create a task when title is null', () => {
         store = TestBed.inject(TasksStore);
-        window.prompt = (() => null) as unknown as typeof window.prompt;
-
-        store.createFromPrompt();
+        store.createTask(null);
         expect(store.tasks().length).toBe(0);
     });
 
     it('should not create a task when title is empty/whitespace', () => {
         store = TestBed.inject(TasksStore);
-        window.prompt = (() => '   ') as unknown as typeof window.prompt;
-
-        store.createFromPrompt();
+        store.createTask('   ');
         expect(store.tasks().length).toBe(0);
     });
 
     it('should toggle solved state', () => {
         store = TestBed.inject(TasksStore);
-        window.prompt = (() => 'A') as unknown as typeof window.prompt;
-        store.createFromPrompt();
+        store.createTask('A');
 
         const taskId = store.tasks()[0].id;
         store.toggleSolved(taskId);
@@ -80,8 +71,7 @@ describe('TasksStore', () => {
 
     it('should delete a task', () => {
         store = TestBed.inject(TasksStore);
-        window.prompt = (() => 'A') as unknown as typeof window.prompt;
-        store.createFromPrompt();
+        store.createTask('A');
 
         const taskId = store.tasks()[0].id;
         store.delete(taskId);
@@ -95,5 +85,17 @@ describe('TasksStore', () => {
         store = TestBed.inject(TasksStore);
         expect(store.tasks().length).toBe(1);
         expect(store.tasks()[0].title).toBe('X');
+    });
+
+    it('should reset all tasks (store + storage)', () => {
+        store = TestBed.inject(TasksStore);
+        store.createTask('A');
+        store.createTask('B');
+        expect(store.tasks().length).toBe(2);
+        expect(adapter.loadAll().length).toBe(2);
+
+        store.resetAll();
+        expect(store.tasks().length).toBe(0);
+        expect(adapter.loadAll().length).toBe(0);
     });
 });

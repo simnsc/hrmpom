@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ButtonComponent } from '../../shared/button/button.component';
+import { TimeStore } from '../time/time.store';
 import { TaskItemComponent } from './task-item.component';
 import { TasksStore } from './tasks.store';
 
@@ -15,6 +16,26 @@ export class TasksComponent {
     // ===========================================================================================
 
     protected readonly store = inject(TasksStore);
+    private readonly timeStore = inject(TimeStore);
+
+    // ===========================================================================================
+    // ==== Creation
+    // ===========================================================================================
+
+    protected createFromPrompt(): void {
+        const title = prompt('Neue Aufgabe:');
+        this.store.createTask(title);
+    }
+
+    protected resetAll(): void {
+        const shouldReset = confirm('Alle Aufgaben löschen und den Timer zurücksetzen?');
+        if (!shouldReset) {
+            return;
+        }
+
+        this.store.resetAll();
+        this.timeStore.reset();
+    }
 
     // ===========================================================================================
     // ==== Template Accessors

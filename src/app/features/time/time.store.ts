@@ -31,11 +31,7 @@ export class TimeStore {
     readonly remainingMs = this._remainingMs.asReadonly();
 
     constructor() {
-        const settings = this.settingsAdapter.load();
-        const initialSeconds = Math.max(0, Math.floor(settings.workMinutes * 60));
-
-        this._initialDurationSeconds.set(initialSeconds);
-        this._remainingMs.set(initialSeconds * 1000);
+        this.applyInitialDurationFromSettings();
     }
 
     // ===========================================================================================
@@ -108,6 +104,14 @@ export class TimeStore {
         this._remainingMs.set(this._initialDurationSeconds() * 1000);
     }
 
+    reset(): void {
+        this.clearScheduledTick();
+        this.endAtMs = null;
+
+        this.applyInitialDurationFromSettings();
+        this._status.set('idle');
+    }
+
     /**
      * Recomputes remaining time based on the absolute end timestamp.
      * Public to allow deterministic tests without relying on browser timers.
@@ -144,15 +148,23 @@ export class TimeStore {
         const remainingMs = this._remainingMs();
         const nextChangeInMs = Math.max(10, remainingMs % 1000 || 1000);
 
-        this.timeoutId = window.setTimeout(() => this.scheduleNextTick(), nextChangeInMs);
+        this.timeoutId = setTimeout(() => this.scheduleNextTick(), nextChangeInMs);
     }
 
     private clearScheduledTick(): void {
         if (this.timeoutId === null) {
             return;
         }
-        window.clearTimeout(this.timeoutId);
+        clearTimeout(this.timeoutId);
         this.timeoutId = null;
+    }
+
+    private applyInitialDurationFromSettings(): void {
+        const settings = this.settingsAdapter.load();
+        const initialSeconds = Math.max(0, Math.floor(settings.workMinutes * 60));
+
+        this._initialDurationSeconds.set(initialSeconds);
+        this._remainingMs.set(initialSeconds * 1000);
     }
 }
 

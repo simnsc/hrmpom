@@ -96,6 +96,20 @@ describe('TimeStore', () => {
         expect(store.remainingSeconds()).toBe(DEFAULT_SETTINGS.workMinutes * 60);
     });
 
+    it('should reset to idle and initial duration', () => {
+        setNowMs(0);
+        store.start();
+
+        setNowMs(12_345);
+        store.refresh();
+        expect(store.status()).toBe('running');
+        expect(store.remainingSeconds()).toBeLessThan(DEFAULT_SETTINGS.workMinutes * 60);
+
+        store.reset();
+        expect(store.status()).toBe('idle');
+        expect(store.remainingSeconds()).toBe(DEFAULT_SETTINGS.workMinutes * 60);
+    });
+
     it('formatSecondsToMmSs should format mm:ss', () => {
         expect(formatSecondsToMmSs(0)).toBe('00:00');
         expect(formatSecondsToMmSs(9)).toBe('00:09');

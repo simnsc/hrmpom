@@ -17,8 +17,7 @@ export class TasksStore {
     // ==== Creation
     // ===========================================================================================
 
-    createFromPrompt(): void {
-        const title = window.prompt('Neue Aufgabe:');
+    createTask(title: string | null): void {
         if (title === null) {
             return;
         }
@@ -32,6 +31,35 @@ export class TasksStore {
         const nextTasks = [task, ...this._tasks()];
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);
+    }
+
+    addSampleTasks(): void {
+        const sampleTitles: string[] = [
+            'Pomodoro-Setup prüfen (Timer + Pause)',
+            'E-Mails beantworten (10 Minuten)',
+            'Ticket #123: Bug analysieren',
+            'Ticket #123: Fix umsetzen',
+            'Code Review: PR von Max',
+            'Kurze Notizen zum heutigen Stand',
+            'Meeting vorbereiten (Agenda)',
+            'Dokumentation aktualisieren',
+            'Refactoring: kleine Aufräumarbeiten',
+            'Feierabend-Check: Offene Punkte notieren',
+        ];
+
+        const sampleTasks = sampleTitles.map((title) => Task.create(title));
+        const nextTasks = [...sampleTasks, ...this._tasks()];
+        this._tasks.set(nextTasks);
+        this.tasksAdapter.saveAll(nextTasks);
+    }
+
+    // ===========================================================================================
+    // ==== Reset
+    // ===========================================================================================
+
+    resetAll(): void {
+        this._tasks.set([]);
+        this.tasksAdapter.saveAll([]);
     }
 
     // ===========================================================================================
