@@ -1,5 +1,11 @@
 ## General development conventions
 
+## Language conventions
+
+- **Code + Docs language:** All code identifiers (files, folders, symbols), comments, commit messages, and documentation must be written in **English**.
+- **App/UI language:** User-facing UI (labels, copy, route/tab names shown to users) is **German**.
+- **Naming alignment:** Keep implementation naming English even when the product/domain language is German; translate only the UI strings.
+
 - **Consistent Project Structure**: Organize files and directories in a predictable, logical structure that team members can navigate easily
 - **Clear Documentation**: Maintain up-to-date README files with setup instructions, architecture overview, and contribution guidelines
 - **Version Control Best Practices**: Use clear commit messages, feature branches, and meaningful pull/merge requests with descriptions
