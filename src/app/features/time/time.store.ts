@@ -43,10 +43,6 @@ export class TimeStore {
         return Math.max(0, Math.ceil(this._remainingMs() / 1000));
     }
 
-    remainingMmSs(): string {
-        return formatSecondsToMmSs(this.remainingSeconds());
-    }
-
     isRunning(): boolean {
         return this._status() === 'running';
     }
@@ -200,11 +196,4 @@ export class TimeStore {
         this._initialDurationSeconds.set(initialSeconds);
         this._remainingMs.set(initialSeconds * 1000);
     }
-}
-
-export function formatSecondsToMmSs(totalSeconds: number): string {
-    const safeSeconds = Math.max(0, Math.floor(totalSeconds));
-    const minutes = Math.floor(safeSeconds / 60);
-    const seconds = safeSeconds % 60;
-    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }

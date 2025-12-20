@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { ButtonComponent } from '../../shared/button/button.component';
-import { CheckboxComponent } from '../../shared/checkbox/checkbox.component';
+import { ButtonComponent } from '../../shared/components/button/button.component';
+import { CheckboxComponent } from '../../shared/components/checkbox/checkbox.component';
 import { Task } from './task.model';
 
 @Component({

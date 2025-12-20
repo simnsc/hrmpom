@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { SettingsAdapter } from '../settings/settings.adapter';
 import { DEFAULT_SETTINGS } from '../settings/settings.model';
-import { formatSecondsToMmSs, TimeStore } from './time.store';
+import { TimeStore } from './time.store';
 
 describe('TimeStore', () => {
     let store: TimeStore;
@@ -46,7 +46,7 @@ describe('TimeStore', () => {
 
     it('should initialize from default settings (workMinutes)', () => {
         expect(store.initialDurationSeconds()).toBe(DEFAULT_SETTINGS.workMinutes * 60);
-        expect(store.remainingMmSs()).toBe('25:00');
+        expect(store.remainingSeconds()).toBe(DEFAULT_SETTINGS.workMinutes * 60);
         expect(store.status()).toBe('idle');
     });
 
@@ -57,7 +57,7 @@ describe('TimeStore', () => {
 
         setNowMs(10_000);
         store.refresh();
-        expect(store.remainingMmSs()).toBe('24:50');
+        expect(store.remainingSeconds()).toBe(DEFAULT_SETTINGS.workMinutes * 60 - 10);
     });
 
     it('should pause and resume', () => {
@@ -108,12 +108,6 @@ describe('TimeStore', () => {
         store.reset();
         expect(store.status()).toBe('idle');
         expect(store.remainingSeconds()).toBe(DEFAULT_SETTINGS.workMinutes * 60);
-    });
-
-    it('formatSecondsToMmSs should format mm:ss', () => {
-        expect(formatSecondsToMmSs(0)).toBe('00:00');
-        expect(formatSecondsToMmSs(9)).toBe('00:09');
-        expect(formatSecondsToMmSs(65)).toBe('01:05');
     });
 
     it('setInitialDurationSeconds should not override remaining while paused', () => {

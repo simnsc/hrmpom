@@ -65,7 +65,7 @@ describe('TimerPageStore', () => {
 
         expect(store.phase()).toBe('break');
         expect(store.status()).toBe('running');
-        expect(store.remainingMmSs()).toBe('05:00');
+        expect(store.remainingSeconds()).toBe(5 * 60);
     });
 
     it('stop should reset to work phase', () => {
@@ -78,7 +78,7 @@ describe('TimerPageStore', () => {
 
         store.stop();
         expect(store.phase()).toBe('work');
-        expect(store.remainingMmSs()).toBe('01:00');
+        expect(store.remainingSeconds()).toBe(1 * 60);
     });
 
     it('stop should clear the active task', () => {

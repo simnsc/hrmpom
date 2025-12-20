@@ -38,8 +38,8 @@ export class TimerPageStore {
     // ==== Derived (proxy)
     // ===========================================================================================
 
-    remainingMmSs(): string {
-        return this.timeStore.remainingMmSs();
+    remainingSeconds(): number {
+        return this.timeStore.remainingSeconds();
     }
 
     isRunning(): boolean {

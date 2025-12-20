@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
-import { ButtonComponent } from '../../shared/button/button.component';
+import { ButtonComponent } from '../../shared/components/button/button.component';
 import { TimeStore } from '../time/time.store';
 import { TaskItemComponent } from './task-item.component';
 import { TasksStore } from './tasks.store';
