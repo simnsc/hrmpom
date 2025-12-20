@@ -13,6 +13,10 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     `,
 })
 export class LabelComponent {
+    // ===========================================================================================
+    // ==== Inputs
+    // ===========================================================================================
+
     for = input.required<string>();
     text = input.required<string>();
     hint = input<string>();

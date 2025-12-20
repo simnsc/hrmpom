@@ -24,12 +24,20 @@ import { LabelComponent } from '../label/label.component';
     `,
 })
 export class NumberInputComponent {
+    // ===========================================================================================
+    // ==== Inputs
+    // ===========================================================================================
+
     id = input.required<string>();
     label = input.required<string>();
     value = input.required<number>();
     min = input<number>(0);
     max = input<number>(999);
     disabled = input<boolean>(false);
+
+    // ===========================================================================================
+    // ==== Outputs
+    // ===========================================================================================
 
     valueChange = output<number>();
     blurChange = output<void>();

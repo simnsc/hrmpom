@@ -1,0 +1,29 @@
+<li>
+    <div class="min-w-0 mb-3">
+        <div class="flex items-start gap-2">
+            <app-checkbox
+                [checked]="task().isSolved"
+                [class]="'mt-1'"
+                (checkedChange)="onToggleSolved()"
+                [ariaLabel]="task().isSolved ? 'Als offen markieren' : 'Als erledigt markieren'"
+            />
+
+            <span class="min-w-0">
+                    <span
+                        class="block break-words"
+                        [class.line-through]="task().isSolved"
+                        [class.text-slate-500]="task().isSolved"
+                    >
+                        {{ task().title }}
+                    </span>
+                    <span class="mt-0.5 block text-xs text-slate-500">
+                        Erstellt: {{ task().createdAtMs | date: 'short' }}
+                    </span>
+                </span>
+        </div>
+    </div>
+
+    <app-button variant="secondary" (click)="onDeleteTask()" ariaLabel="Aufgabe löschen">
+        Löschen
+    </app-button>
+</li>

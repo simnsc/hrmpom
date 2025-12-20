@@ -19,10 +19,18 @@ export type ButtonType = 'button' | 'submit' | 'reset';
     `,
 })
 export class ButtonComponent {
+    // ===========================================================================================
+    // ==== Inputs
+    // ===========================================================================================
+
     variant = input<ButtonVariant>('primary');
     type = input<ButtonType>('button');
     disabled = input<boolean>(false);
     ariaLabel = input<string | null>(null);
+
+    // ===========================================================================================
+    // ==== Class
+    // ===========================================================================================
 
     protected readonly buttonClass = computed(() => {
         switch (this.variant()) {
