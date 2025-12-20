@@ -1,0 +1,80 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SettingsComponent } from './settings.component';
+import { SettingsStore } from './settings.store';
+import { DEFAULT_SETTINGS } from './settings.model';
+
+describe('SettingsComponent', () => {
+    let fixture: ComponentFixture<SettingsComponent>;
+    let store: SettingsStore;
+
+    beforeEach(async () => {
+        localStorage.clear();
+        await TestBed.configureTestingModule({
+            imports: [SettingsComponent],
+        }).compileComponents();
+
+        fixture = TestBed.createComponent(SettingsComponent);
+        store = TestBed.inject(SettingsStore);
+        fixture.detectChanges();
+    });
+
+    afterEach(() => {
+        localStorage.clear();
+    });
+
+    it('should render two inputs with German labels', () => {
+        const labels: NodeListOf<HTMLLabelElement> =
+            fixture.nativeElement.querySelectorAll('label');
+        const labelTexts = Array.from(labels).map((l) => l.textContent);
+
+        expect(labelTexts.some((t) => t?.includes('Arbeitsdauer'))).toBe(true);
+        expect(labelTexts.some((t) => t?.includes('Pausendauer'))).toBe(true);
+    });
+
+    it('should reflect store state in input values', () => {
+        const inputs = fixture.nativeElement.querySelectorAll('input[type="number"]');
+        expect(inputs.length).toBe(2);
+
+        expect(Number(inputs[0].value)).toBe(DEFAULT_SETTINGS.workMinutes);
+        expect(Number(inputs[1].value)).toBe(DEFAULT_SETTINGS.breakMinutes);
+    });
+
+    it('should reflect updated store values', () => {
+        // Store already has default values set (25/5)
+        // When we change the store, the UI should update
+        store.setWorkMinutes(50);
+        store.setBreakMinutes(10);
+        fixture.detectChanges();
+
+        // Verify the store has the updated values
+        expect(store.workMinutes()).toBe(50);
+        expect(store.breakMinutes()).toBe(10);
+    });
+
+    it('should disable inputs when locked', async () => {
+        store.setLocked(true);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+
+        const inputs = fixture.nativeElement.querySelectorAll('input[type="number"]');
+        expect(inputs[0].disabled).toBe(true);
+        expect(inputs[1].disabled).toBe(true);
+    });
+
+    it('should show locked hint when locked', () => {
+        store.setLocked(true);
+        fixture.detectChanges();
+
+        const hint = fixture.nativeElement.querySelector('p.text-amber-600');
+        expect(hint).toBeTruthy();
+        expect(hint.textContent).toContain(
+            'Einstellungen sind während eines laufenden Timers gesperrt',
+        );
+    });
+
+    it('should not show locked hint when not locked', () => {
+        const hint = fixture.nativeElement.querySelector('p.text-amber-600');
+        expect(hint).toBeNull();
+    });
+});

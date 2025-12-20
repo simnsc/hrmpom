@@ -1,0 +1,33 @@
+<section class="space-y-6">
+    <h1 class="text-xl font-semibold">Einstellungen</h1>
+
+    <div class="max-w-sm space-y-4">
+        <app-number-input
+            id="work-minutes"
+            label="Arbeitsdauer (Minuten)"
+            [value]="store.workMinutes()"
+            [min]="0"
+            [max]="999"
+            [disabled]="store.isLocked()"
+            (valueChange)="store.setWorkMinutes($event)"
+            (blurChange)="store.persistWorkMinutes()"
+        />
+
+        <app-number-input
+            id="break-minutes"
+            label="Pausendauer (Minuten)"
+            [value]="store.breakMinutes()"
+            [min]="0"
+            [max]="999"
+            [disabled]="store.isLocked()"
+            (valueChange)="store.setBreakMinutes($event)"
+            (blurChange)="store.persistBreakMinutes()"
+        />
+
+        @if (store.isLocked()) {
+            <p class="text-sm text-amber-600">
+                Einstellungen sind während eines laufenden Timers gesperrt.
+            </p>
+        }
+    </div>
+</section>

@@ -1,8 +1,8 @@
 # Product Roadmap
 
-1. [ ] **App-Grundstruktur mit 3 Tabs** — Angular-App mit Tab-Navigation (Einstellungen, Wecker, Log) und grundlegendem Layout mit Tailwind CSS `S`
+1. [x] **App-Grundstruktur mit 3 Tabs** — Angular-App mit Tab-Navigation (Einstellungen, Wecker, Log) und grundlegendem Layout mit Tailwind CSS `S`
 
-2. [ ] **Einstellungen-Tab** — Formular zur Konfiguration von Arbeits- und Pausendauer mit Validierung; Einstellungen werden gesperrt sobald Timer aktiv ist `S`
+2. [x] **Einstellungen-Tab** — Formular zur Konfiguration von Arbeits- und Pausendauer mit Validierung; Einstellungen werden gesperrt sobald Timer aktiv ist `S`
 
 3. [ ] **Aufgabenverwaltung** — Aufgaben erstellen, bearbeiten und löschen; Liste der wartenden Aufgaben anzeigen; Bearbeitung/Löschung nur wenn Timer nicht aktiv `M`
 

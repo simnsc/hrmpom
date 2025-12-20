@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NumberInputComponent } from '../../shared/number-input/number-input.component';
+import { SettingsStore } from './settings.store';
+import { SettingsAdapter } from './settings.adapter';
 
 @Component({
     selector: 'app-settings',
+    imports: [NumberInputComponent],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
-        <section class="space-y-2">
-            <h1 class="text-xl font-semibold">Einstellungen</h1>
-            <p class="text-sm text-slate-600">Placeholder view – no logic yet.</p>
-        </section>
-    `,
+    providers: [SettingsStore, SettingsAdapter],
+    templateUrl: './settings.component.html',
 })
-export class SettingsComponent {}
+export class SettingsComponent {
+    protected readonly store = inject(SettingsStore);
+}
