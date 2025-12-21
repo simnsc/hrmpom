@@ -53,6 +53,7 @@ export class TaskItemComponent {
     }
 
     protected onStartTask(): void {
+        this.timerPageStore.reset();
         this.tasksStore.startTask(this.task().id);
         this.timerPageStore.start();
     }

@@ -120,6 +120,15 @@ export class TimerPageStore {
         this.logStore.log('timer.resume', { phase: this._phase() });
     }
 
+    reset(): void {
+        this._isOverdue.set(false);
+        this.tasksStore.clearActiveTask();
+        this._phase.set('work');
+        this._finishedWorkBlocksSinceLongBreak.set(0);
+        this.applyDurationForPhase('work');
+        this.timeStore.stop();
+    }
+
     stop(): void {
         const phaseBeforeStop = this._phase();
         const activeTaskId = this.tasksStore.activeTaskId();
@@ -129,7 +138,6 @@ export class TimerPageStore {
 
         this._isOverdue.set(false);
         this.tasksStore.clearActiveTask();
-        // "Wie gewohnt": Stop setzt auf die Work-Dauer zurück.
         this._phase.set('work');
         this._finishedWorkBlocksSinceLongBreak.set(0);
         this.applyDurationForPhase('work');
