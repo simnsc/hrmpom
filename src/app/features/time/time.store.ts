@@ -19,7 +19,8 @@ export class TimeStore {
     private readonly _initialDurationSeconds = signal(0);
     private readonly _remainingMs = signal(0);
 
-    private endAtMs: number | null = null;
+    private readonly _endAtMs = signal<number | null>(null);
+
     private timeoutId: number | null = null;
     private readonly finishedListeners = new Set<() => void>();
 
@@ -29,7 +30,7 @@ export class TimeStore {
 
     readonly status = this._status.asReadonly();
     readonly initialDurationSeconds = this._initialDurationSeconds.asReadonly();
-    readonly remainingMs = this._remainingMs.asReadonly();
+    readonly endAtMs = this._endAtMs.asReadonly();
 
     constructor() {
         this.applyInitialDurationFromSettings();
@@ -90,7 +91,7 @@ export class TimeStore {
         this._remainingMs.set(initialMs);
         this._status.set('running');
 
-        this.endAtMs = Date.now() + initialMs;
+        this._endAtMs.set(Date.now() + initialMs);
         this.scheduleNextTick();
     }
 
@@ -101,7 +102,7 @@ export class TimeStore {
 
         this.refresh();
         this._status.set('paused');
-        this.endAtMs = null;
+        this._endAtMs.set(null);
         this.clearScheduledTick();
     }
 
@@ -112,7 +113,7 @@ export class TimeStore {
         this._status.set('running');
 
         const remainingMs = this._remainingMs();
-        this.endAtMs = Date.now() + remainingMs;
+        this._endAtMs.set(Date.now() + remainingMs);
         this.scheduleNextTick();
     }
 
@@ -122,14 +123,14 @@ export class TimeStore {
         }
 
         this.clearScheduledTick();
-        this.endAtMs = null;
+        this._endAtMs.set(null);
         this._status.set('stopped');
         this._remainingMs.set(this._initialDurationSeconds() * 1000);
     }
 
     reset(): void {
         this.clearScheduledTick();
-        this.endAtMs = null;
+        this._endAtMs.set(null);
 
         this.applyInitialDurationFromSettings();
         this._status.set('idle');
@@ -140,15 +141,16 @@ export class TimeStore {
      * Public to allow deterministic tests without relying on browser timers.
      */
     refresh(): void {
-        if (this._status() !== 'running' || this.endAtMs === null) {
+        const endAtMs = this._endAtMs();
+        if (this._status() !== 'running' || endAtMs === null) {
             return;
         }
 
-        const remainingMs = this.endAtMs - Date.now();
+        const remainingMs = endAtMs - Date.now();
         if (remainingMs <= 0) {
             this._remainingMs.set(0);
             this._status.set('finished');
-            this.endAtMs = null;
+            this._endAtMs.set(null);
             this.clearScheduledTick();
             for (const listener of Array.from(this.finishedListeners)) {
                 try {

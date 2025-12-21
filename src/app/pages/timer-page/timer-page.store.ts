@@ -24,9 +24,6 @@ export class TimerPageStore {
     /** Total number of finished work phases since last long break (or stop). */
     private readonly _finishedWorkBlocksSinceLongBreak = signal(0);
 
-    /** Pomodoro work blocks per cycle before long break. */
-    readonly workBlocksPerCycle = 4;
-
     // ===========================================================================================
     // ==== Public state (proxy)
     // ===========================================================================================
@@ -35,31 +32,19 @@ export class TimerPageStore {
     readonly status = this.timeStore.status;
 
     /** Completed work blocks in the current cycle (0..workBlocksPerCycle). */
-    readonly workBlocksCompletedInCycle = computed(() => {
-        const total = this._finishedWorkBlocksSinceLongBreak();
-        const mod = total % this.workBlocksPerCycle;
-        if (mod === 0 && total > 0) {
-            return this.workBlocksPerCycle;
-        }
-        return mod;
-    });
+    readonly workBlocksCompletedInCycle = computed(() =>
+        this.getWorkBlocksCompletedInCycle(this._finishedWorkBlocksSinceLongBreak()),
+    );
 
     /** Current work block index in the cycle (1..workBlocksPerCycle). */
-    readonly workBlockInCycle = computed(() => {
-        const completed = this.workBlocksCompletedInCycle();
-        const phase = this._phase();
+    readonly workBlockInCycle = computed(() => this.getWorkBlockInCycle());
 
-        if (phase === 'longBreak') {
-            return this.workBlocksPerCycle;
-        }
+    /** Pomodoro work blocks per cycle before long break. */
+    readonly workBlocksPerCycle = 4;
 
-        if (phase === 'break') {
-            return Math.max(1, completed);
-        }
-
-        // work
-        return Math.min(completed + 1, this.workBlocksPerCycle);
-    });
+    // ===========================================================================================
+    // ==== Constructor
+    // ===========================================================================================
 
     constructor() {
         this.applyDurationForPhase(this._phase());
@@ -168,5 +153,26 @@ export class TimerPageStore {
                   : settings.longBreakMinutes;
         const seconds = Math.max(0, Math.floor(minutes * 60));
         this.timeStore.setInitialDurationSeconds(seconds);
+    }
+
+    private getWorkBlocksCompletedInCycle(totalFinishedWorkBlocksSinceLongBreak: number): number {
+        const mod = totalFinishedWorkBlocksSinceLongBreak % this.workBlocksPerCycle;
+        if (mod === 0 && totalFinishedWorkBlocksSinceLongBreak > 0) {
+            return this.workBlocksPerCycle;
+        }
+        return mod;
+    }
+
+    private getWorkBlockInCycle(): number {
+        if (this._phase() === 'longBreak') {
+            return this.workBlocksPerCycle;
+        }
+
+        if (this._phase() === 'break') {
+            return Math.max(1, this.workBlocksCompletedInCycle());
+        }
+
+        // work
+        return Math.min(this.workBlocksCompletedInCycle() + 1, this.workBlocksPerCycle);
     }
 }

@@ -13,8 +13,16 @@ import { TimerPageStore } from './timer-page.store';
     templateUrl: `timer-page.component.html`,
 })
 export class TimerPageComponent {
+    // ===========================================================================================
+    // ==== DI
+    // ===========================================================================================
+
     protected readonly tasksStore = inject(TasksStore);
     private readonly timerPageStore = inject(TimerPageStore);
+
+    // ===========================================================================================
+    // ==== Template Accessors
+    // ===========================================================================================
 
     protected readonly activeTask = computed<Task | null>(() => {
         const activeTaskId = this.tasksStore.activeTaskId();
@@ -24,6 +32,10 @@ export class TimerPageComponent {
 
         return this.tasksStore.tasks().find((task) => task.id === activeTaskId) ?? null;
     });
+
+    // ===========================================================================================
+    // ==== Events
+    // ===========================================================================================
 
     protected onToggleSolved(taskId: string): void {
         this.tasksStore.toggleSolved(taskId);
