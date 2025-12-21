@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { CheckboxComponent } from '../../shared/components/checkbox/checkbox.component';
 import { Task } from '../../model/task.model';
+import { TasksStore } from '../tasks/tasks.store';
+import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 
 @Component({
     selector: 'app-task-item',
@@ -13,6 +15,13 @@ import { Task } from '../../model/task.model';
 })
 export class TaskItemComponent {
     // ===========================================================================================
+    // ==== DI
+    // ===========================================================================================
+
+    private tasksStore = inject(TasksStore);
+    private timerPageStore = inject(TimerPageStore);
+
+    // ===========================================================================================
     // ==== Inputs
     // ===========================================================================================
 
@@ -20,36 +29,35 @@ export class TaskItemComponent {
     isActive = input(false);
 
     // ===========================================================================================
-    // ==== Outputs
-    // ===========================================================================================
-
-    toggleSolved = output<string>();
-    editTask = output<string>();
-    deleteTask = output<string>();
-    startTask = output<string>();
-    finishTask = output<void>();
-
-    // ===========================================================================================
     // ==== Events
     // ===========================================================================================
 
     protected onToggleSolved(): void {
-        this.toggleSolved.emit(this.task().id);
+        this.tasksStore.toggleSolved(this.task().id);
     }
 
     protected onDeleteTask(): void {
-        this.deleteTask.emit(this.task().id);
+        this.tasksStore.delete(this.task().id);
     }
 
     protected onEditTask(): void {
-        this.editTask.emit(this.task().id);
+        const taskId = this.task().id;
+        const current = this.tasksStore.getTask(taskId);
+
+        if (current === null) {
+            return;
+        }
+
+        const nextTitle = prompt('Titel bearbeiten:', current.title);
+        this.tasksStore.updateTaskTitle(taskId, nextTitle);
     }
 
     protected onStartTask(): void {
-        this.startTask.emit(this.task().id);
+        this.tasksStore.startTask(this.task().id);
+        this.timerPageStore.start();
     }
 
     protected onFinishTask(): void {
-        this.finishTask.emit();
+        this.timerPageStore.stop();
     }
 }

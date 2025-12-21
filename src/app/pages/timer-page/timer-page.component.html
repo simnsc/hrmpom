@@ -1,7 +1,7 @@
 <section class="space-y-4">
     <!-- Timer -->
     <h1 class="text-xl font-semibold">Wecker</h1>
-    <app-time />
+    <app-time/>
 
     <!-- Active tasks -->
     @if (activeTask(); as task) {
@@ -10,13 +10,11 @@
             <app-task-item
                 [task]="task"
                 [isActive]="true"
-                (toggleSolved)="onToggleSolved($event)"
-                (finishTask)="onFinishActiveTask()"
             />
         </ul>
     }
 
     <!-- All inactive tasks -->
     <h1 class="text-xl font-semibold">Aufgaben</h1>
-    <app-task-list />
+    <app-task-list/>
 </section>

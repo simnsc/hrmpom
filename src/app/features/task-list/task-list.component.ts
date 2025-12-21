@@ -4,15 +4,15 @@ import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { TimeStore } from '../time/time.store';
 import { TaskItemComponent } from '../task-item/task-item.component';
-import { TasksStore } from './tasks.store';
+import { TasksStore } from '../tasks/tasks.store';
 
 @Component({
     selector: 'app-task-list',
     imports: [ButtonComponent, TaskItemComponent, CdkDropList],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './tasks.component.html',
+    templateUrl: './task-list.component.html',
 })
-export class TasksComponent {
+export class TaskListComponent {
     // ===========================================================================================
     // ==== DI
     // ===========================================================================================
@@ -38,21 +38,6 @@ export class TasksComponent {
 
         this.store.resetAll();
         this.timeStore.reset();
-    }
-
-    protected onStartTask(taskId: string): void {
-        this.store.startTask(taskId);
-        this.timerPageStore.start();
-    }
-
-    protected onEditTask(taskId: string): void {
-        const current = this.store.getTask(taskId);
-        if (current === null) {
-            return;
-        }
-
-        const nextTitle = prompt('Titel bearbeiten:', current.title);
-        this.store.updateTaskTitle(taskId, nextTitle);
     }
 
     // ===========================================================================================

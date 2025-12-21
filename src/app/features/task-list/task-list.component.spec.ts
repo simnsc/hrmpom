@@ -3,9 +3,9 @@ import { vi } from 'vitest';
 
 import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { TimeStore } from '../time/time.store';
-import { TasksAdapter } from './tasks.adapter';
-import { TasksComponent } from './tasks.component';
-import { TasksStore } from './tasks.store';
+import { TasksAdapter } from '../tasks/tasks.adapter';
+import { TaskListComponent } from './task-list.component';
+import { TasksStore } from '../tasks/tasks.store';
 
 describe('TasksComponent', () => {
     it('should start the timer when a task is started', () => {
@@ -17,7 +17,7 @@ describe('TasksComponent', () => {
         };
 
         TestBed.configureTestingModule({
-            imports: [TasksComponent],
+            imports: [TaskListComponent],
             providers: [
                 TasksAdapter,
                 TasksStore,
@@ -26,7 +26,7 @@ describe('TasksComponent', () => {
             ],
         });
 
-        const fixture = TestBed.createComponent(TasksComponent);
+        const fixture = TestBed.createComponent(TaskListComponent);
         const component = fixture.componentInstance;
 
         const store = (component as unknown as { store: TasksStore }).store;
@@ -42,7 +42,7 @@ describe('TasksComponent', () => {
 
     it('should delegate drop event indices to the store reorder method', () => {
         TestBed.configureTestingModule({
-            imports: [TasksComponent],
+            imports: [TaskListComponent],
             providers: [
                 TasksAdapter,
                 TasksStore,
@@ -51,7 +51,7 @@ describe('TasksComponent', () => {
             ],
         });
 
-        const fixture = TestBed.createComponent(TasksComponent);
+        const fixture = TestBed.createComponent(TaskListComponent);
         const component = fixture.componentInstance;
 
         const store = (component as unknown as { store: TasksStore }).store;

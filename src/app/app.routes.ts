@@ -4,7 +4,7 @@ export const routes: Routes = [
     {
         path: '',
         pathMatch: 'full',
-        redirectTo: 'settings',
+        redirectTo: 'timer',
     },
     {
         path: 'settings',
@@ -25,6 +25,6 @@ export const routes: Routes = [
     },
     {
         path: '**',
-        redirectTo: 'settings',
+        redirectTo: 'timer',
     },
 ];

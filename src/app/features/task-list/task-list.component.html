@@ -5,7 +5,8 @@
         <div class="flex flex-wrap items-center gap-2">
             <app-button (click)="createFromPrompt()">Neue Aufgabe</app-button>
             <app-button variant="secondary" (click)="store.addSampleTasks()"
-                >Beispieldaten erstellen</app-button
+            >Beispieldaten erstellen
+            </app-button
             >
             <app-button variant="secondary" (click)="resetAll()" ariaLabel="Zurücksetzen">
                 Zurücksetzen
@@ -29,10 +30,6 @@
                     <app-task-item
                         [task]="task"
                         [isActive]="store.activeTaskId() === task.id"
-                        (toggleSolved)="store.toggleSolved($event)"
-                        (editTask)="onEditTask($event)"
-                        (deleteTask)="store.delete($event)"
-                        (startTask)="onStartTask($event)"
                     />
                 }
             </ul>
