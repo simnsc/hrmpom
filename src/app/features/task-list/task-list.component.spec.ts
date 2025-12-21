@@ -9,10 +9,10 @@ import { TasksStore } from '../tasks/tasks.store';
 
 describe('TasksComponent', () => {
     it('should start the timer when a task is started', () => {
-        const calls: Array<'resetForTaskStart' | 'start'> = [];
+        const calls: ('reset' | 'start')[] = [];
         const timerPageStore = {
-            resetForTaskStart: () => {
-                calls.push('resetForTaskStart');
+            reset: () => {
+                calls.push('reset');
             },
             start: () => {
                 calls.push('start');
@@ -47,7 +47,7 @@ describe('TasksComponent', () => {
         fixture.detectChanges();
 
         expect(store.activeTaskId()).toBe(taskId);
-        expect(calls).toEqual(['resetForTaskStart', 'start']);
+        expect(calls).toEqual(['reset', 'start']);
     });
 
     it('should delegate drop event indices to the store reorder method', () => {
@@ -58,7 +58,7 @@ describe('TasksComponent', () => {
                 TasksStore,
                 {
                     provide: TimerPageStore,
-                    useValue: { resetForTaskStart: () => undefined, start: () => undefined },
+                    useValue: { reset: () => undefined, start: () => undefined },
                 },
                 { provide: TimeStore, useValue: { reset: () => undefined } },
             ],

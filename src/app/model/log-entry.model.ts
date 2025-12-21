@@ -11,6 +11,7 @@ export type LogEntryType =
     | 'timer.pause'
     | 'timer.resume'
     | 'timer.stop'
+    | 'timer.finish'
     | 'timer.reset'
     | 'settings.workMinutes'
     | 'settings.breakMinutes'

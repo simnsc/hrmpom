@@ -132,6 +132,22 @@ export class TimerPageStore {
     stop(): void {
         const phaseBeforeStop = this._phase();
         const activeTaskId = this.tasksStore.activeTaskId();
+        this._isOverdue.set(false);
+        this._phase.set('work');
+        this._finishedWorkBlocksSinceLongBreak.set(0);
+        this.applyDurationForPhase('work');
+        this.timeStore.stop();
+        this.tasksStore.clearActiveTask();
+
+        this.logStore.log('timer.stop', {
+            activeTaskId,
+            phaseBeforeStop,
+        });
+    }
+
+    finish(): void {
+        const phaseBeforeFinish = this._phase();
+        const activeTaskId = this.tasksStore.activeTaskId();
         if (activeTaskId !== null) {
             this.tasksStore.setSolved(activeTaskId, true);
         }
@@ -143,9 +159,9 @@ export class TimerPageStore {
         this.applyDurationForPhase('work');
         this.timeStore.stop();
 
-        this.logStore.log('timer.stop', {
+        this.logStore.log('timer.finish', {
             activeTaskId,
-            phaseBeforeStop,
+            phaseBeforeFinish,
         });
     }
 

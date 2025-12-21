@@ -18,6 +18,7 @@ export const LOG_MESSAGES: Record<LogEntryType, string> = {
     'timer.pause': 'Timer pausiert',
     'timer.resume': 'Timer fortgesetzt',
     'timer.stop': 'Timer gestoppt',
+    'timer.finish': 'Aufgabe beendet',
     'timer.reset': 'Timer zurückgesetzt',
     'settings.workMinutes': 'Einstellung geändert: Arbeitsdauer = {{next}} min',
     'settings.breakMinutes': 'Einstellung geändert: Pause = {{next}} min',

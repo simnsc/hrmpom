@@ -217,6 +217,19 @@ describe('TimerPageStore', () => {
 
         store.stop();
 
+        expect(tasksStore.activeTaskId()).toBe(taskId);
+    });
+
+    it('finish should mark the active task as solved and clear it', () => {
+        tasksStore.createTask('A');
+        const taskId = tasksStore.tasks()[0].id;
+        tasksStore.startTask(taskId);
+        expect(tasksStore.activeTaskId()).toBe(taskId);
+        expect(tasksStore.getTask(taskId)?.isSolved).toBe(false);
+
+        store.finish();
+
+        expect(tasksStore.getTask(taskId)?.isSolved).toBe(true);
         expect(tasksStore.activeTaskId()).toBe(null);
     });
 

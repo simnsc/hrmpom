@@ -59,6 +59,6 @@ export class TaskItemComponent {
     }
 
     protected onFinishTask(): void {
-        this.timerPageStore.stop();
+        this.timerPageStore.finish();
     }
 }
