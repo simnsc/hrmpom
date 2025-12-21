@@ -16,7 +16,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
                         <img
                             ngSrc="/pom-logo.png"
                             alt="Pomodoro"
-                            class="h-20 w-20"
+                            class="h-14 w-auto"
                             decoding="async"
                             height="456"
                             width="504"
