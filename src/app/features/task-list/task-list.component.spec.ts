@@ -32,9 +32,16 @@ describe('TasksComponent', () => {
         const store = (component as unknown as { store: TasksStore }).store;
 
         store.createTask('A');
+        fixture.detectChanges();
         const taskId = store.tasks()[0].id;
 
-        (component as unknown as { onStartTask: (id: string) => void }).onStartTask(taskId);
+        const startButton = fixture.nativeElement.querySelector(
+            'button[aria-label="Aufgabe starten"]',
+        ) as HTMLButtonElement | null;
+        expect(startButton).not.toBeNull();
+
+        startButton?.click();
+        fixture.detectChanges();
 
         expect(store.activeTaskId()).toBe(taskId);
         expect(startCalls).toBe(1);

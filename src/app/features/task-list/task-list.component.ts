@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
-import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { TimeStore } from '../time/time.store';
 import { TaskItemComponent } from '../task-item/task-item.component';
@@ -19,7 +18,6 @@ export class TaskListComponent {
 
     protected readonly store = inject(TasksStore);
     private readonly timeStore = inject(TimeStore);
-    private readonly timerPageStore = inject(TimerPageStore);
 
     // ===========================================================================================
     // ==== Creation
