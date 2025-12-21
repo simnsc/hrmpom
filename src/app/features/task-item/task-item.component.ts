@@ -24,6 +24,7 @@ export class TaskItemComponent {
     // ===========================================================================================
 
     toggleSolved = output<string>();
+    editTask = output<string>();
     deleteTask = output<string>();
     startTask = output<string>();
     finishTask = output<void>();
@@ -38,6 +39,10 @@ export class TaskItemComponent {
 
     protected onDeleteTask(): void {
         this.deleteTask.emit(this.task().id);
+    }
+
+    protected onEditTask(): void {
+        this.editTask.emit(this.task().id);
     }
 
     protected onStartTask(): void {

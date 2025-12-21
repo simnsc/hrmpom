@@ -57,6 +57,44 @@ export class TasksStore {
     }
 
     // ===========================================================================================
+    // ==== Edit
+    // ===========================================================================================
+
+    /**
+     * Updates the task title.
+     */
+    updateTaskTitle(taskId: string, title: string | null): void {
+        const current = this.getTask(taskId);
+        const nextTitle = title?.trim() ?? null;
+
+        if (
+            current === null ||
+            nextTitle === null ||
+            nextTitle.length === 0 ||
+            nextTitle === current.title
+        ) {
+            return;
+        }
+
+        const nextTasks = this._tasks().map((task) => {
+            if (task.id !== taskId) {
+                return task;
+            }
+
+            return new Task(task.id, nextTitle, task.createdAtMs, task.isSolved);
+        });
+
+        this._tasks.set(nextTasks);
+        this.tasksAdapter.saveAll(nextTasks);
+
+        this.logStore.log('task.title.update', {
+            taskId: current.id,
+            previous: current.title,
+            next: nextTitle,
+        });
+    }
+
+    // ===========================================================================================
     // ==== Reorder (Inactive Tasks)
     // ===========================================================================================
 

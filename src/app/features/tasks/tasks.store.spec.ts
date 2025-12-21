@@ -55,6 +55,33 @@ describe('TasksStore', () => {
         expect(store.tasks().length).toBe(0);
     });
 
+    it('should update a task title (trimmed) and persist it', () => {
+        store = TestBed.inject(TasksStore);
+        store.createTask('A');
+
+        const taskId = store.tasks()[0].id;
+        store.updateTaskTitle(taskId, '  B  ');
+
+        expect(store.tasks()[0].title).toBe('B');
+        expect(adapter.loadAll()[0].title).toBe('B');
+    });
+
+    it('should not update a task title when next title is null/empty/unchanged', () => {
+        store = TestBed.inject(TasksStore);
+        store.createTask('A');
+
+        const taskId = store.tasks()[0].id;
+
+        store.updateTaskTitle(taskId, null);
+        expect(store.tasks()[0].title).toBe('A');
+
+        store.updateTaskTitle(taskId, '   ');
+        expect(store.tasks()[0].title).toBe('A');
+
+        store.updateTaskTitle(taskId, 'A');
+        expect(store.tasks()[0].title).toBe('A');
+    });
+
     it('should toggle solved state', () => {
         store = TestBed.inject(TasksStore);
         store.createTask('A');
@@ -73,8 +100,7 @@ describe('TasksStore', () => {
         store = TestBed.inject(TasksStore);
         store.createTask('A');
 
-        const taskId = store.tasks()[0].id;
-        store.delete(taskId);
+        store.delete(store.tasks()[0].id);
         expect(store.tasks().length).toBe(0);
         expect(adapter.loadAll().length).toBe(0);
     });

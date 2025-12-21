@@ -1,5 +1,6 @@
 export type LogEntryType =
     | 'task.create'
+    | 'task.title.update'
     | 'task.start'
     | 'task.solve.toggle'
     | 'task.delete'

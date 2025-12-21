@@ -45,6 +45,16 @@ export class TasksComponent {
         this.timerPageStore.start();
     }
 
+    protected onEditTask(taskId: string): void {
+        const current = this.store.getTask(taskId);
+        if (current === null) {
+            return;
+        }
+
+        const nextTitle = prompt('Titel bearbeiten:', current.title);
+        this.store.updateTaskTitle(taskId, nextTitle);
+    }
+
     // ===========================================================================================
     // ==== Drag & Drop
     // ===========================================================================================

@@ -7,6 +7,7 @@ import { LogEntryType } from '../../model/log-entry.model';
  */
 export const LOG_MESSAGES: Record<LogEntryType, string> = {
     'task.create': 'Aufgabe erstellt: {{title}}',
+    'task.title.update': 'Aufgabe umbenannt: {{previous}} → {{next}}',
     'task.start': 'Aufgabe gestartet: {{title}}',
     'task.solve.toggle': 'Aufgabe {{state}}: {{title}}',
     'task.delete': 'Aufgabe gelöscht: {{title}}',

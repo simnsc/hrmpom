@@ -2,7 +2,6 @@ import { Injectable, inject, signal } from '@angular/core';
 import { LogAdapter } from './log.adapter';
 import { LogEntry, LogEntryData, LogEntryType } from '../../model/log-entry.model';
 import { uuid } from '../../util/uuid';
-
 @Injectable({ providedIn: 'root' })
 export class LogStore {
     // ===========================================================================================

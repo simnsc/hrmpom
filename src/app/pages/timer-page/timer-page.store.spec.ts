@@ -99,7 +99,7 @@ describe('TimerPageStore', () => {
         expect(store.phase()).toBe('break');
         expect(store.status()).toBe('running');
         expect(store.isOverdue()).toBe(false);
-        expect(store.remainingSeconds()).toBe(1 * 60);
+        expect(store.remainingSeconds()).toBe(60);
     });
 
     it('should switch to long break after 4 finished work blocks', () => {
@@ -203,7 +203,7 @@ describe('TimerPageStore', () => {
 
         store.stop();
         expect(store.phase()).toBe('work');
-        expect(store.remainingSeconds()).toBe(1 * 60);
+        expect(store.remainingSeconds()).toBe(60);
         expect(store.isOverdue()).toBe(false);
         expect(store.workBlocksCompletedInCycle()).toBe(0);
         expect(store.workBlockInCycle()).toBe(1);
