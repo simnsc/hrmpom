@@ -24,14 +24,7 @@ export class TimerPageComponent {
     // ==== Template Accessors
     // ===========================================================================================
 
-    protected readonly activeTask = computed<Task | null>(() => {
-        const activeTaskId = this.tasksStore.activeTaskId();
-        if (activeTaskId === null) {
-            return null;
-        }
-
-        return this.tasksStore.tasks().find((task) => task.id === activeTaskId) ?? null;
-    });
+    protected readonly activeTask = computed<Task | null>(() => this.tasksStore.getActiveTask());
 
     // ===========================================================================================
     // ==== Events

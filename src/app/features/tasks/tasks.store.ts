@@ -36,6 +36,27 @@ export class TasksStore {
     }
 
     // ===========================================================================================
+    // ==== Getters
+    // ===========================================================================================
+
+    /**
+     * Gets the currently active task (if any).
+     * Returns null if no task is active.
+     */
+    getActiveTask(): Task | null {
+        const activeTaskId = this.activeTaskId();
+        return activeTaskId === null ? null : (this.getTask(activeTaskId) ?? null);
+    }
+
+    /**
+     * Gets the task with the given id (if any).
+     * Returns null if no task with the given id exists.
+     */
+    getTask(taskId: string): Task | null {
+        return taskId === null ? null : (this.tasks().find((t) => t.id === taskId) ?? null);
+    }
+
+    // ===========================================================================================
     // ==== Reorder (Inactive Tasks)
     // ===========================================================================================
 
@@ -149,7 +170,7 @@ export class TasksStore {
     // ===========================================================================================
 
     startTask(taskId: string): void {
-        const task = this._tasks().find((t) => t.id === taskId) ?? null;
+        const task = this.getTask(taskId);
         if (task === null) {
             return;
         }
@@ -175,12 +196,12 @@ export class TasksStore {
     // ===========================================================================================
 
     toggleSolved(taskId: string): void {
-        const current = this._tasks().find((t) => t.id === taskId) ?? null;
+        const current = this.getTask(taskId);
         if (current === null) {
             return;
         }
-        const nextSolved = !current.isSolved;
 
+        const nextSolved = !current.isSolved;
         const nextTasks = this._tasks().map((task) => {
             if (task.id !== taskId) {
                 return task;
@@ -224,12 +245,17 @@ export class TasksStore {
     // ==== Delete
     // ===========================================================================================
 
+    /**
+     * Deletes the task with the given id.
+     * Does nothing if the task is not found.
+     * Does nothing if the task is the currently active task.
+     */
     delete(taskId: string): void {
         if (this._activeTaskId() === taskId) {
             return;
         }
 
-        const current = this._tasks().find((t) => t.id === taskId) ?? null;
+        const current = this.getTask(taskId);
         const nextTasks = this._tasks().filter((task) => task.id !== taskId);
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);

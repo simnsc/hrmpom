@@ -5,6 +5,7 @@ import { TasksStore } from '../tasks/tasks.store';
 import { TimeStore } from './time.store';
 import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { TimeComponent } from './time.component';
+import { TimerPhaseLabelPipe } from '../../shared/pipes/timer-phase-label.pipe';
 
 describe('TimeComponent', () => {
     let fixture: ComponentFixture<TimeComponent>;
@@ -30,7 +31,14 @@ describe('TimeComponent', () => {
 
         await TestBed.configureTestingModule({
             imports: [TimeComponent],
-            providers: [SettingsAdapter, TasksAdapter, TasksStore, TimeStore, TimerPageStore],
+            providers: [
+                SettingsAdapter,
+                TasksAdapter,
+                TasksStore,
+                TimeStore,
+                TimerPhaseLabelPipe,
+                TimerPageStore,
+            ],
         }).compileComponents();
 
         const settingsAdapter = TestBed.inject(SettingsAdapter);
@@ -68,6 +76,7 @@ describe('TimeComponent', () => {
 
         setNowMs(60_000);
         timeStore.refresh();
+        timerStore.continueToNextPhase();
         fixture.detectChanges();
 
         expect(fixture.nativeElement.textContent).toContain('Zyklus: 1 / 4');
@@ -79,16 +88,43 @@ describe('TimeComponent', () => {
         setNowMs(0);
         timerStore.start();
 
-        // 1st work finished -> break
+        // 1st work finished -> break (after explicit continue)
         setNowMs(60_000);
         timeStore.refresh();
+        timerStore.continueToNextPhase();
         fixture.detectChanges();
         expect(fixture.nativeElement.textContent).toContain('Zyklus: 1 / 4');
 
-        // 1st break finished -> 2nd work
+        // 1st break finished -> 2nd work (after explicit continue)
         setNowMs(120_000);
         timeStore.refresh();
+        timerStore.continueToNextPhase();
         fixture.detectChanges();
         expect(fixture.nativeElement.textContent).toContain('Zyklus: 2 / 4');
+    });
+
+    it('should show overdue badge and allow continuing to next phase', () => {
+        const timerStore = TestBed.inject(TimerPageStore);
+
+        setNowMs(0);
+        timerStore.start();
+
+        setNowMs(60_000);
+        timeStore.refresh(); // finished
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.textContent).toContain('Überfällig');
+        expect(fixture.nativeElement.textContent).toContain('Timer ist abgelaufen');
+
+        const buttons = Array.from(
+            fixture.nativeElement.querySelectorAll('button'),
+        ) as HTMLButtonElement[];
+        const continueButton = buttons.find((b) => b.textContent?.trim() === 'Fortsetzen');
+        expect(continueButton).toBeTruthy();
+
+        continueButton?.click();
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.textContent).not.toContain('Überfällig');
     });
 });

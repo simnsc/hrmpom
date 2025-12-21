@@ -3,6 +3,7 @@ import { SettingsAdapter } from '../../features/settings/settings.adapter';
 import { LogStore } from '../../features/log/log.store';
 import { TasksStore } from '../../features/tasks/tasks.store';
 import { TimeStore } from '../../features/time/time.store';
+import { TimerNotificationsService } from './timer-notifications.service';
 
 export type TimerPhase = 'work' | 'break' | 'longBreak';
 
@@ -16,6 +17,7 @@ export class TimerPageStore {
     private readonly tasksStore = inject(TasksStore);
     private readonly timeStore = inject(TimeStore);
     private readonly logStore = inject(LogStore);
+    private readonly timerNotificationsService = inject(TimerNotificationsService);
 
     // ===========================================================================================
     // ==== Private state
@@ -26,12 +28,16 @@ export class TimerPageStore {
     /** Total number of finished work phases since last long break (or stop). */
     private readonly _finishedWorkBlocksSinceLongBreak = signal(0);
 
+    /** Timer reached 0 and is waiting for user to continue to next phase. */
+    private readonly _isOverdue = signal(false);
+
     // ===========================================================================================
     // ==== Public state (proxy)
     // ===========================================================================================
 
     readonly phase = this._phase.asReadonly();
     readonly status = this.timeStore.status;
+    readonly isOverdue = this._isOverdue.asReadonly();
 
     /** Completed work blocks in the current cycle (0..workBlocksPerCycle). */
     readonly workBlocksCompletedInCycle = computed(() =>
@@ -51,7 +57,7 @@ export class TimerPageStore {
     constructor() {
         this.applyDurationForPhase(this._phase());
 
-        this.timeStore.onFinished(() => this.advancePhaseAndStart());
+        this.timeStore.onFinished(() => this.onPhaseFinished());
     }
 
     // ===========================================================================================
@@ -75,8 +81,15 @@ export class TimerPageStore {
     // ===========================================================================================
 
     start(): void {
+        this.timerNotificationsService.requestPermissionBestEffort();
+
         const status = this.timeStore.status();
         if (status === 'running') {
+            return;
+        }
+
+        if (this._isOverdue()) {
+            // Explicit user action ("Fortsetzen") is required to advance to the next phase.
             return;
         }
 
@@ -114,6 +127,7 @@ export class TimerPageStore {
             this.tasksStore.setSolved(activeTaskId, true);
         }
 
+        this._isOverdue.set(false);
         this.tasksStore.clearActiveTask();
         // "Wie gewohnt": Stop setzt auf die Work-Dauer zurück.
         this._phase.set('work');
@@ -132,10 +146,25 @@ export class TimerPageStore {
     // ===========================================================================================
 
     /**
-     * Advances to the next phase and starts the timer.
+     * Called exactly when `TimeStore` reaches 0.
      */
-    private advancePhaseAndStart(): void {
+    private onPhaseFinished(): void {
         if (this.timeStore.status() !== 'finished') {
+            return;
+        }
+
+        this._isOverdue.set(true);
+        this.timerNotificationsService.notifyPhaseEndedIfHidden({
+            phase: this._phase(),
+            activeTaskTitle: this.tasksStore.getActiveTask()?.title,
+        });
+    }
+
+    /**
+     * Explicit user action to advance to the next phase and start it.
+     */
+    continueToNextPhase(): void {
+        if (!this._isOverdue() || this.timeStore.status() !== 'finished') {
             return;
         }
 
@@ -143,6 +172,8 @@ export class TimerPageStore {
         const next = this.getNextPhase(current);
         this._phase.set(next);
         this.applyDurationForPhase(next);
+        this._isOverdue.set(false);
+
         this.timeStore.start();
     }
 

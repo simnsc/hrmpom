@@ -10,15 +10,15 @@
 
 5. [ ] **Aufgaben abschließen** — Aufgaben als erledigt markieren; erledigte Aufgaben visuell unterscheiden `XS`
 
-6. [ ] **Überfällige Wecker** — Überfällige Aufgaben visuell markieren; Browser-Alert bei Überfälligkeit anzeigen `S`
+6. [x] **Überfällige Wecker** — Überfällige Aufgaben visuell markieren; Browser-Hinweis (Badge/Text) bei Überfälligkeit anzeigen `S`
 
 7. [ ] **Event-Log Tab** — Alle Ereignisse (Start, Stop, Aufgabe erledigt, etc.) chronologisch im Log-Tab anzeigen `S`
 
 8. [ ] **Beispieldaten & Reset** — Button zum Einfügen von Beispieldaten; Button zum vollständigen Zurücksetzen aller Daten `XS`
 
-9. [ ] **LocalStorage Persistenz** — Einstellungen, Aufgaben und Log im LocalStorage speichern und beim App-Start wiederherstellen `S`
+9. [ ] **LocalStorage Persistenz** — Einstellungen und Aufgaben im LocalStorage speichern und beim App-Start wiederherstellen `S`
 
-10. [ ] **Desktop Notifications** — Browser Notification API integrieren; Benachrichtigungen bei minimiertem Fenster anzeigen `S`
+10. [x] **Desktop Notifications** — Browser Notification API integrieren; Benachrichtigungen bei minimiertem Fenster anzeigen `S`
 
 11. [ ] **Aufgaben sortieren** — Aufgaben per Up/Down-Buttons oder Drag & Drop neu anordnen `M`
 
