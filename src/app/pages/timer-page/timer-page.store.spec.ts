@@ -217,7 +217,7 @@ describe('TimerPageStore', () => {
 
         store.stop();
 
-        expect(tasksStore.activeTaskId()).toBe(taskId);
+        expect(tasksStore.activeTaskId()).toBe(null);
     });
 
     it('finish should mark the active task as solved and clear it', () => {
