@@ -1,10 +1,24 @@
 <li
-    class="flex items-start justify-between gap-3 rounded-md border p-3"
+    cdkDrag
+    [cdkDragDisabled]="isActive()"
+    class="flex items-start justify-between gap-3 rounded-md border p-3 mb-2"
     [class.border-blue-500]="isActive()"
     [class.border-slate-200]="!isActive()"
 >
     <div class="min-w-0 mb-3">
         <div class="flex items-start gap-2">
+            @if (!isActive()) {
+                <button
+                    type="button"
+                    cdkDragHandle
+                    class="mt-1 shrink-0 cursor-grab select-none rounded px-1 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
+                    aria-label="Aufgabe verschieben"
+                    title="Aufgabe verschieben"
+                >
+                    <span aria-hidden="true">⠿</span>
+                </button>
+            }
+
             <app-checkbox
                 [checked]="task().isSolved"
                 [class]="'mt-1'"
@@ -23,7 +37,10 @@
                     </span>
 
                     @if (isActive()) {
-                        <span class="rounded bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">aktiv</span>
+                        <span
+                            class="rounded bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700"
+                            >aktiv</span
+                        >
                     }
                 </span>
 

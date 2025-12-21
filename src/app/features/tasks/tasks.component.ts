@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
 import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { TimeStore } from '../time/time.store';
@@ -7,7 +8,7 @@ import { TasksStore } from './tasks.store';
 
 @Component({
     selector: 'app-task-list',
-    imports: [ButtonComponent, TaskItemComponent],
+    imports: [ButtonComponent, TaskItemComponent, CdkDropList],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './tasks.component.html',
 })
@@ -42,6 +43,14 @@ export class TasksComponent {
     protected onStartTask(taskId: string): void {
         this.store.startTask(taskId);
         this.timerPageStore.start();
+    }
+
+    // ===========================================================================================
+    // ==== Drag & Drop
+    // ===========================================================================================
+
+    protected onDrop(event: CdkDragDrop<unknown>): void {
+        this.store.reorderInactive(event.previousIndex, event.currentIndex);
     }
 
     // ===========================================================================================

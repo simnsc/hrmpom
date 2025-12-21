@@ -4,16 +4,74 @@ import { TasksAdapter } from './tasks.adapter';
 
 @Injectable({ providedIn: 'root' })
 export class TasksStore {
+    // ===========================================================================================
+    // ==== DI
+    // ===========================================================================================
+
     private readonly tasksAdapter = inject(TasksAdapter);
 
-    private readonly _tasks = signal<Task[]>([]);
-    readonly tasks = this._tasks.asReadonly();
+    // ===========================================================================================
+    // ==== Private state
+    // ===========================================================================================
 
+    private readonly _tasks = signal<Task[]>([]);
     private readonly _activeTaskId = signal<string | null>(null);
+
+    // ===========================================================================================
+    // ==== Public state
+    // ===========================================================================================
+
+    readonly tasks = this._tasks.asReadonly();
     readonly activeTaskId = this._activeTaskId.asReadonly();
+
+    // ===========================================================================================
+    // ==== Constructor
+    // ===========================================================================================
 
     constructor() {
         this._tasks.set(this.tasksAdapter.loadAll());
+        this._activeTaskId.set(this.tasksAdapter.loadActiveTaskId());
+    }
+
+    // ===========================================================================================
+    // ==== Reorder (Inactive Tasks)
+    // ===========================================================================================
+
+    /**
+     * Reorders the inactive task list (i.e. all tasks excluding the active task).
+     * Indices are relative to the inactive list as rendered in the UI.
+     *
+     * The active task (if any) is kept in its current position in the underlying tasks array.
+     */
+    reorderInactive(previousIndex: number, currentIndex: number): void {
+        const tasks = this._tasks();
+        const activeTaskId = this._activeTaskId();
+
+        if (previousIndex === currentIndex || tasks.length < 2) {
+            return;
+        }
+
+        // Indices come from the inactive list rendered in the UI.
+        const activeTask = activeTaskId ? (tasks.find((t) => t.id === activeTaskId) ?? null) : null;
+        const inactiveTasks = activeTask ? tasks.filter((t) => t.id !== activeTaskId) : tasks;
+
+        const reorderedInactive = this.moveItem(inactiveTasks, previousIndex, currentIndex);
+        if (reorderedInactive === inactiveTasks) {
+            return;
+        }
+
+        // Active task is ignored for ordering; we keep it (if present) but do not preserve its index.
+        const nextTasks = activeTask ? [activeTask, ...reorderedInactive] : reorderedInactive;
+
+        this._tasks.set(nextTasks);
+        this.tasksAdapter.saveAll(nextTasks);
+    }
+
+    private moveItem<T>(arr: T[], from: number, to: number): T[] {
+        const next = [...arr];
+        const [item] = next.splice(from, 1);
+        next.splice(to, 0, item);
+        return next;
     }
 
     // ===========================================================================================
@@ -65,6 +123,7 @@ export class TasksStore {
         this.tasksAdapter.saveAll([]);
 
         this._activeTaskId.set(null);
+        this.tasksAdapter.saveActiveTaskId(null);
     }
 
     // ===========================================================================================
@@ -80,10 +139,12 @@ export class TasksStore {
         // Starting a task re-opens it.
         this.setSolved(taskId, false);
         this._activeTaskId.set(taskId);
+        this.tasksAdapter.saveActiveTaskId(taskId);
     }
 
     clearActiveTask(): void {
         this._activeTaskId.set(null);
+        this.tasksAdapter.saveActiveTaskId(null);
     }
 
     // ===========================================================================================

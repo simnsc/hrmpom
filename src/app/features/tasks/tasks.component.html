@@ -19,7 +19,7 @@
         } @else if (visibleTasks().length === 0) {
             <p class="text-sm text-slate-600">Keine weiteren Aufgaben.</p>
         } @else {
-            <ul class="space-y-2">
+            <ul class="space-y-2" cdkDropList cdkDropListOrientation="vertical" (cdkDropListDropped)="onDrop($event)">
                 @for (task of visibleTasks(); track task.id) {
                     <app-task-item
                         [task]="task"

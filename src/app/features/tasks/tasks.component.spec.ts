@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 
 import { TimerPageStore } from '../../pages/timer-page/timer-page.store';
 import { TimeStore } from '../time/time.store';
@@ -37,5 +38,30 @@ describe('TasksComponent', () => {
 
         expect(store.activeTaskId()).toBe(taskId);
         expect(startCalls).toBe(1);
+    });
+
+    it('should delegate drop event indices to the store reorder method', () => {
+        TestBed.configureTestingModule({
+            imports: [TasksComponent],
+            providers: [
+                TasksAdapter,
+                TasksStore,
+                { provide: TimerPageStore, useValue: { start: () => undefined } },
+                { provide: TimeStore, useValue: { reset: () => undefined } },
+            ],
+        });
+
+        const fixture = TestBed.createComponent(TasksComponent);
+        const component = fixture.componentInstance;
+
+        const store = (component as unknown as { store: TasksStore }).store;
+        const reorderSpy = vi.spyOn(store, 'reorderInactive');
+
+        (component as unknown as { onDrop: (e: unknown) => void }).onDrop({
+            previousIndex: 0,
+            currentIndex: 1,
+        });
+
+        expect(reorderSpy).toHaveBeenCalledWith(0, 1);
     });
 });
