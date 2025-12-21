@@ -22,9 +22,11 @@
 
 11. [x] **Aufgaben sortieren** — Aufgaben per Up/Down-Buttons oder Drag & Drop neu anordnen `M`
 
-12. [ ] **Wecker vollständig persistieren** — Timer/Wecker-Zustand so speichern, dass man den Browser schließen kann und nach erneutem Öffnen an der richtigen Stelle weiterläuft `M`
+12. [ ] **Persistenz/State-Storage optimieren** — Statt viele einzelne LocalStorage-Entries zu speichern, den gesamten relevanten App-State als Objekt versioniert persistieren pro Store `S`
 
-13. [ ] **Timer-Logik: Web Worker evaluieren** — Prüfen (und ggf. umsetzen), ob die Timer-Logik in einen Worker ausgelagert werden sollte, um Drift/Throttling bei inaktiven Tabs zu reduzieren `S`
+13. [ ] **Wecker vollständig persistieren** — Timer/Wecker-Zustand so speichern, dass man den Browser schließen kann und nach erneutem Öffnen an der richtigen Stelle weiterläuft `M`
+
+14. [ ] **Timer-Logik: Web Worker evaluieren** — Prüfen (und ggf. umsetzen), ob die Timer-Logik in einen Worker ausgelagert werden sollte, um Drift/Throttling bei inaktiven Tabs zu reduzieren `S`
 
 > Notes
 > - Order items by technical dependencies and product architecture

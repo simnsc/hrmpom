@@ -1,8 +1,8 @@
-# Junie – Project Guidelines (hrmpom)
+# Junie – Project Guidelines (pomodoro)
 
 ## Project overview
 
-`hrmpom` is an Angular application (Angular `^21`) with Tailwind CSS.
+`pomodoro` is an Angular application (Angular `^21`) with Tailwind CSS.
 
 Key ideas used in this codebase:
 

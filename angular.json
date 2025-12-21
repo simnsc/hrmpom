@@ -7,7 +7,7 @@
     },
     "newProjectRoot": "projects",
     "projects": {
-        "hrmpom": {
+        "pomodoro": {
             "projectType": "application",
             "schematics": {
                 "@schematics/angular:component": {
@@ -60,10 +60,10 @@
                     "builder": "@angular/build:dev-server",
                     "configurations": {
                         "production": {
-                            "buildTarget": "hrmpom:build:production"
+                            "buildTarget": "pomodoro:build:production"
                         },
                         "development": {
-                            "buildTarget": "hrmpom:build:development"
+                            "buildTarget": "pomodoro:build:development"
                         }
                     },
                     "defaultConfiguration": "development"

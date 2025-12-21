@@ -59,8 +59,7 @@ describe('TasksStore', () => {
         store = TestBed.inject(TasksStore);
         store.createTask('A');
 
-        const taskId = store.tasks()[0].id;
-        store.updateTaskTitle(taskId, '  B  ');
+        store.updateTaskTitle(store.tasks()[0].id, '  B  ');
 
         expect(store.tasks()[0].title).toBe('B');
         expect(adapter.loadAll()[0].title).toBe('B');
