@@ -103,6 +103,8 @@ export class SettingsPageStore {
         if (next !== previous) {
             this.logStore.log('settings.workMinutes', { previous, next });
         }
+
+        this.syncTimerToWorkDurationIfApplicable();
     }
 
     /** Persists current break minutes to storage. Called on blur. */
@@ -123,5 +125,15 @@ export class SettingsPageStore {
         if (next !== previous) {
             this.logStore.log('settings.longBreakMinutes', { previous, next });
         }
+    }
+
+    private syncTimerToWorkDurationIfApplicable(): void {
+        const status = this.timeStore.status();
+        if (status !== 'idle' && status !== 'stopped') {
+            return;
+        }
+
+        const seconds = Math.max(0, Math.floor(this._workMinutes() * 60));
+        this.timeStore.setInitialDurationSeconds(seconds);
     }
 }

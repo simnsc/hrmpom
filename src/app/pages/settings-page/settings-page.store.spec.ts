@@ -97,6 +97,14 @@ describe('SettingsStore', () => {
             expect(loaded.workMinutes).toBe(45);
         });
 
+        it('should update timer duration immediately when work minutes are persisted (idle/stopped)', () => {
+            store.setWorkMinutes(30);
+            store.persistWorkMinutes();
+
+            expect(timeStore.initialDurationSeconds()).toBe(30 * 60);
+            expect(timeStore.remainingSeconds()).toBe(30 * 60);
+        });
+
         it('should persist break minutes to adapter on persistBreakMinutes call', () => {
             store.setBreakMinutes(12);
             store.persistBreakMinutes();

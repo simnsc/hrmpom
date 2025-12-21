@@ -21,7 +21,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
                             height="456"
                             width="504"
                         />
-                        <span>Pomodoro</span>
+                        <h1 class="text-2xl">Pomodoro</h1>
                     </a>
                 </h1>
 
