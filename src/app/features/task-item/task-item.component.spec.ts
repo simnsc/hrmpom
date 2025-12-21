@@ -13,7 +13,9 @@ describe('TaskItemComponent', () => {
         fixture.componentRef.setInput('isActive', false);
         fixture.detectChanges();
 
-        const handle = fixture.nativeElement.querySelector('button[aria-label="Aufgabe verschieben"]');
+        const handle = fixture.nativeElement.querySelector(
+            'button[aria-label="Aufgabe verschieben"]',
+        );
         expect(handle).toBeTruthy();
     });
 
@@ -27,9 +29,9 @@ describe('TaskItemComponent', () => {
         fixture.componentRef.setInput('isActive', true);
         fixture.detectChanges();
 
-        const handle = fixture.nativeElement.querySelector('button[aria-label="Aufgabe verschieben"]');
+        const handle = fixture.nativeElement.querySelector(
+            'button[aria-label="Aufgabe verschieben"]',
+        );
         expect(handle).toBeFalsy();
     });
 });
-
-

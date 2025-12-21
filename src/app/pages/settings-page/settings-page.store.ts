@@ -1,5 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { SettingsAdapter } from '../../features/settings/settings.adapter';
+import { LogStore } from '../../features/log/log.store';
 import { TimeStore } from '../../features/time/time.store';
 
 /**
@@ -12,6 +13,7 @@ export class SettingsPageStore {
     // ===========================================================================================
 
     private readonly adapter = inject(SettingsAdapter);
+    private readonly logStore = inject(LogStore);
     private readonly timeStore = inject(TimeStore);
 
     // ===========================================================================================
@@ -95,16 +97,31 @@ export class SettingsPageStore {
 
     /** Persists current work minutes to storage. Called on blur. */
     persistWorkMinutes(): void {
+        const previous = this.adapter.load().workMinutes;
         this.adapter.saveWorkMinutes(this._workMinutes());
+        const next = this._workMinutes();
+        if (next !== previous) {
+            this.logStore.log('settings.workMinutes', { previous, next });
+        }
     }
 
     /** Persists current break minutes to storage. Called on blur. */
     persistBreakMinutes(): void {
+        const previous = this.adapter.load().breakMinutes;
         this.adapter.saveBreakMinutes(this._breakMinutes());
+        const next = this._breakMinutes();
+        if (next !== previous) {
+            this.logStore.log('settings.breakMinutes', { previous, next });
+        }
     }
 
     /** Persists current long break minutes to storage. Called on blur. */
     persistLongBreakMinutes(): void {
+        const previous = this.adapter.load().longBreakMinutes;
         this.adapter.saveLongBreakMinutes(this._longBreakMinutes());
+        const next = this._longBreakMinutes();
+        if (next !== previous) {
+            this.logStore.log('settings.longBreakMinutes', { previous, next });
+        }
     }
 }

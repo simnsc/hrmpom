@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Task } from '../../model/task.model';
+import { LogStore } from '../log/log.store';
 import { TasksAdapter } from './tasks.adapter';
 
 @Injectable({ providedIn: 'root' })
@@ -9,6 +10,7 @@ export class TasksStore {
     // ===========================================================================================
 
     private readonly tasksAdapter = inject(TasksAdapter);
+    private readonly logStore = inject(LogStore);
 
     // ===========================================================================================
     // ==== Private state
@@ -65,6 +67,13 @@ export class TasksStore {
 
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);
+
+        this.logStore.log('tasks.reorder.inactive', {
+            from: previousIndex + 1,
+            to: currentIndex + 1,
+            previousIndex,
+            currentIndex,
+        });
     }
 
     private moveItem<T>(arr: T[], from: number, to: number): T[] {
@@ -92,6 +101,11 @@ export class TasksStore {
         const nextTasks = [task, ...this._tasks()];
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);
+
+        this.logStore.log('task.create', {
+            taskId: task.id,
+            title: task.title,
+        });
     }
 
     addSampleTasks(): void {
@@ -112,6 +126,8 @@ export class TasksStore {
         const nextTasks = [...sampleTasks, ...this._tasks()];
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);
+
+        this.logStore.log('tasks.sample.add', { count: sampleTasks.length });
     }
 
     // ===========================================================================================
@@ -124,6 +140,8 @@ export class TasksStore {
 
         this._activeTaskId.set(null);
         this.tasksAdapter.saveActiveTaskId(null);
+
+        this.logStore.log('tasks.reset');
     }
 
     // ===========================================================================================
@@ -131,8 +149,8 @@ export class TasksStore {
     // ===========================================================================================
 
     startTask(taskId: string): void {
-        const exists = this._tasks().some((task) => task.id === taskId);
-        if (!exists) {
+        const task = this._tasks().find((t) => t.id === taskId) ?? null;
+        if (task === null) {
             return;
         }
 
@@ -140,6 +158,11 @@ export class TasksStore {
         this.setSolved(taskId, false);
         this._activeTaskId.set(taskId);
         this.tasksAdapter.saveActiveTaskId(taskId);
+
+        this.logStore.log('task.start', {
+            taskId: task.id,
+            title: task.title,
+        });
     }
 
     clearActiveTask(): void {
@@ -152,16 +175,29 @@ export class TasksStore {
     // ===========================================================================================
 
     toggleSolved(taskId: string): void {
+        const current = this._tasks().find((t) => t.id === taskId) ?? null;
+        if (current === null) {
+            return;
+        }
+        const nextSolved = !current.isSolved;
+
         const nextTasks = this._tasks().map((task) => {
             if (task.id !== taskId) {
                 return task;
             }
 
-            return new Task(task.id, task.title, task.createdAtMs, !task.isSolved);
+            return new Task(task.id, task.title, task.createdAtMs, nextSolved);
         });
 
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);
+
+        this.logStore.log('task.solve.toggle', {
+            taskId: current.id,
+            title: current.title,
+            isSolved: nextSolved,
+            state: nextSolved ? 'erledigt' : 'wieder geöffnet',
+        });
     }
 
     /**
@@ -193,8 +229,16 @@ export class TasksStore {
             return;
         }
 
+        const current = this._tasks().find((t) => t.id === taskId) ?? null;
         const nextTasks = this._tasks().filter((task) => task.id !== taskId);
         this._tasks.set(nextTasks);
         this.tasksAdapter.saveAll(nextTasks);
+
+        if (current !== null) {
+            this.logStore.log('task.delete', {
+                taskId: current.id,
+                title: current.title,
+            });
+        }
     }
 }

@@ -4,14 +4,14 @@
 
         <div class="flex flex-wrap items-center gap-2">
             <app-button (click)="createFromPrompt()">Neue Aufgabe</app-button>
-            <app-button variant="secondary" (click)="store.addSampleTasks()">Beispieldaten erstellen</app-button>
+            <app-button variant="secondary" (click)="store.addSampleTasks()"
+                >Beispieldaten erstellen</app-button
+            >
             <app-button variant="secondary" (click)="resetAll()" ariaLabel="Zurücksetzen">
                 Zurücksetzen
             </app-button>
         </div>
     </div>
-
-
 
     <div class="mt-4">
         @if (store.tasks().length === 0) {
@@ -19,7 +19,12 @@
         } @else if (visibleTasks().length === 0) {
             <p class="text-sm text-slate-600">Keine weiteren Aufgaben.</p>
         } @else {
-            <ul class="space-y-2" cdkDropList cdkDropListOrientation="vertical" (cdkDropListDropped)="onDrop($event)">
+            <ul
+                class="space-y-2"
+                cdkDropList
+                cdkDropListOrientation="vertical"
+                (cdkDropListDropped)="onDrop($event)"
+            >
                 @for (task of visibleTasks(); track task.id) {
                     <app-task-item
                         [task]="task"

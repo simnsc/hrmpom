@@ -1,5 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { SettingsAdapter } from '../../features/settings/settings.adapter';
+import { LogStore } from '../../features/log/log.store';
 import { TasksStore } from '../../features/tasks/tasks.store';
 import { TimeStore } from '../../features/time/time.store';
 
@@ -14,6 +15,7 @@ export class TimerPageStore {
     private readonly settingsAdapter = inject(SettingsAdapter);
     private readonly tasksStore = inject(TasksStore);
     private readonly timeStore = inject(TimeStore);
+    private readonly logStore = inject(LogStore);
 
     // ===========================================================================================
     // ==== Private state
@@ -73,24 +75,40 @@ export class TimerPageStore {
     // ===========================================================================================
 
     start(): void {
-        if (this.timeStore.status() === 'paused') {
+        const status = this.timeStore.status();
+        if (status === 'running') {
+            return;
+        }
+
+        if (status === 'paused') {
             this.timeStore.resume();
+            this.logStore.log('timer.resume', { phase: this._phase() });
             return;
         }
 
         this.applyDurationForPhase(this._phase());
         this.timeStore.start();
+        this.logStore.log('timer.start', { phase: this._phase() });
     }
 
     pause(): void {
+        if (this.timeStore.status() !== 'running') {
+            return;
+        }
         this.timeStore.pause();
+        this.logStore.log('timer.pause', { phase: this._phase() });
     }
 
     resume(): void {
+        if (this.timeStore.status() !== 'paused') {
+            return;
+        }
         this.timeStore.resume();
+        this.logStore.log('timer.resume', { phase: this._phase() });
     }
 
     stop(): void {
+        const phaseBeforeStop = this._phase();
         const activeTaskId = this.tasksStore.activeTaskId();
         if (activeTaskId !== null) {
             this.tasksStore.setSolved(activeTaskId, true);
@@ -102,6 +120,11 @@ export class TimerPageStore {
         this._finishedWorkBlocksSinceLongBreak.set(0);
         this.applyDurationForPhase('work');
         this.timeStore.stop();
+
+        this.logStore.log('timer.stop', {
+            activeTaskId,
+            phaseBeforeStop,
+        });
     }
 
     // ===========================================================================================

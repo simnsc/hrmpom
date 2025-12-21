@@ -8,7 +8,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <header class="border-b bg-white">
-            <div class="mx-auto max-w-4xl px-4 py-4">
+            <div
+                class="mx-auto flex max-w-4xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
+            >
                 <h1 class="text-lg font-semibold">
                     <a class="inline-flex items-center gap-2" routerLink="/timer">
                         <img
@@ -23,8 +25,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
                     </a>
                 </h1>
 
-                <nav class="mt-3" aria-label="Primary">
-                    <ul class="flex gap-2" role="list">
+                <nav aria-label="Primary" class="sm:ml-auto">
+                    <ul class="flex flex-wrap justify-start gap-2 sm:justify-end" role="list">
                         <li>
                             <a
                                 class="inline-flex items-center rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"

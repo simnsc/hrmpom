@@ -1,4 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
+import { LogStore } from '../log/log.store';
 import { SettingsAdapter } from '../settings/settings.adapter';
 
 export type TimerStatus = 'idle' | 'running' | 'paused' | 'stopped' | 'finished';
@@ -10,6 +11,7 @@ export class TimeStore {
     // ===========================================================================================
 
     private readonly settingsAdapter = inject(SettingsAdapter);
+    private readonly logStore = inject(LogStore);
 
     // ===========================================================================================
     // ==== Private state
@@ -134,6 +136,8 @@ export class TimeStore {
 
         this.applyInitialDurationFromSettings();
         this._status.set('idle');
+
+        this.logStore.log('timer.reset');
     }
 
     /**
